@@ -3089,6 +3089,9 @@ function takeStudio(view) {
     return;
   }
   Object.assign(studio, { view, error: '' });
+  // A question about a line that is no longer listed is over, whichever screen is open when the view comes.
+  // The line can come back when a newer one goes.
+  if (!view.prefs?.some((pref) => pref.id === studio.forgetting)) studio.forgetting = null;
   document.title = `${view.project.name} · Eval studio`;
   stream.take(view);
   const [was, job] = [before?.job, view.job];
@@ -3525,11 +3528,15 @@ const ORIGIN_CHARS = 240;
 async function forgetRemembered(id) {
   const at = (state.studio.view?.prefs ?? []).findIndex((pref) => pref.id === id);
   await studioRun('prefs', 'Removing…', async () => {
+    // "Removed the line." from the removal before this one must not stand beside what this one says.
+    els.toast.hidden = true;
     try {
       await studioVisit.forget(id);
     } catch (error) {
       // A refusal often means this page is behind, for example when the set was replaced in another window.
-      if (error instanceof StudioKit.Sorry) await studioVisit.view().catch(() => {});
+      // With no answer the server may have forgotten the line all the same. A read that fails here is asked
+      // again, so the page comes to show the list the server has.
+      await studioVisit.reread();
       throw error;
     }
     state.studio.forgetting = null;
@@ -3592,21 +3599,24 @@ function rememberedBlock() {
   // Before the first read the page does not know what the model remembers, so it names no count. A read
   // that failed is asked again, so the list is still on its way.
   if (!view) return block('The model remembers', h('p', { class: 'loading', role: 'status' }, 'Loading what the model remembers…'));
-  // A server started before this page was written sends no list.
-  const prefs = view.prefs ?? [];
-  // A question about a line that is no longer listed is over. The line can come back when a newer one goes.
-  if (!prefs.some((pref) => pref.id === state.studio.forgetting)) state.studio.forgetting = null;
+  const failed = said.prefs ? h('p', { class: 'error', role: 'alert' }, said.prefs) : null;
+  // A studio started before this page was written sends no list. That is not a list with nothing in it.
+  // A question that was open when such a view came can still end in a refusal, which is said here too.
+  if (!view.prefs) return block('The model remembers', h('p', { class: 'warn' }, 'This studio is older than the page. It cannot show the full list here. Restart the studio and reload this page.'), failed);
+  const { prefs } = view;
+  // The server lists the newest wishes only. A piece of work keeps what the model was told when it started,
+  // and what it is told has a ceiling. The sentences promise no more than that.
   return block(
     `The model remembers (${prefs.length})`,
     h(
       'p',
       { class: 'muted' },
       prefs.length
-        ? 'Lasting wishes the model took from your instructions. Each line is told to the model every time it writes or rewrites examples, unless the line says otherwise.'
-        : 'Nothing yet. When an instruction about one example or the whole set states a lasting wish, the model may keep it. It is then listed here and told to the model each time it writes or rewrites examples. A request for new examples adds none.',
+        ? 'The newest lasting wishes the model took from your instructions. The model is told each line each time it starts to write or rewrite examples, unless the line says it is not told.'
+        : 'Nothing yet. When an instruction about one example or the whole set states a lasting wish, the model may keep it. The newest ones are listed here. The model is told a listed wish each time it starts to write or rewrite examples, as long as there is room for it. A request for new examples adds none.',
     ),
     prefs.length ? h('ul', { class: 'rules' }, prefs.map(rememberedItem)) : null,
-    said.prefs ? h('p', { class: 'error', role: 'alert' }, said.prefs) : null,
+    failed,
   );
 }
 

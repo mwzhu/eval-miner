@@ -1440,8 +1440,8 @@
   "new": "    render();"
  },
  {
-  "old": "      // A refusal often means this page is behind, for example when the set was replaced in another window.\n      if (error instanceof StudioKit.Sorry) await studioVisit.view().catch(() => {});",
-  "new": "      // A refusal often means this page is behind, for example when the set was replaced in another window."
+  "old": "      await studioVisit.reread();\n      throw error;",
+  "new": "      throw error;"
  },
  {
   "old": "    toast('Removed the line.');\n",
@@ -1492,12 +1492,12 @@
   "new": "onclick: cancel },"
  },
  {
-  "old": "    said.prefs ? h('p', { class: 'error', role: 'alert' }, said.prefs) : null,",
-  "new": "    null,"
+  "old": "  const failed = said.prefs ? h('p', { class: 'error', role: 'alert' }, said.prefs) : null;",
+  "new": "  const failed = null;"
  },
  {
-  "old": "    said.prefs ? h('p', { class: 'error', role: 'alert' }, said.prefs) : null,",
-  "new": "    said.prefs ? h('p', { class: 'error' }, said.prefs) : null,"
+  "old": "  const failed = said.prefs ? h('p', { class: 'error', role: 'alert' }, said.prefs) : null;",
+  "new": "  const failed = said.prefs ? h('p', { class: 'error' }, said.prefs) : null;"
  },
  {
   "old": "    prefs.length ? h('ul', { class: 'rules' }, prefs.map(rememberedItem)) : null,",
@@ -1508,8 +1508,8 @@
   "new": "    `The model remembers (${prefs.length + 1})`,"
  },
  {
-  "old": "      prefs.length\n        ? 'Lasting wishes the model took",
-  "new": "      !prefs.length\n        ? 'Lasting wishes the model took"
+  "old": "      prefs.length\n        ? 'The newest lasting wishes the model took",
+  "new": "      !prefs.length\n        ? 'The newest lasting wishes the model took"
  },
  {
   "old": "    words ? h('p', { class: 'muted' }, 'From your instruction ',",
@@ -1521,8 +1521,8 @@
  },
  {
   "file": "studio-kit.js",
-  "old": "        clearTimeout(timer);\n        await poll();",
-  "new": "        clearTimeout(timer);"
+  "old": "        await reread();\n",
+  "new": ""
  },
  {
   "file": "studio-kit.js",
@@ -1556,7 +1556,7 @@
   "new": "  const next = left[at];"
  },
  {
-  "old": "  if (!prefs.some((pref) => pref.id === state.studio.forgetting)) state.studio.forgetting = null;\n",
+  "old": "  if (!view.prefs?.some((pref) => pref.id === studio.forgetting)) studio.forgetting = null;\n",
   "new": ""
  },
  {
@@ -1568,22 +1568,70 @@
   "new": "h('p', { class: 'muted' }, 'Nothing yet.')"
  },
  {
-  "old": "  const prefs = view.prefs ?? [];",
-  "new": "  const prefs = view.prefs;"
+  "old": "  if (!view.prefs) return block('The model remembers', h('p', { class: 'warn' }, 'This studio is older than the page. It cannot show the full list here. Restart the studio and reload this page.'), failed);\n  const { prefs } = view;",
+  "new": "  const prefs = view.prefs ?? [];"
  },
  {
   "file": "studio-kit.js",
-  "old": "        clearTimeout(timer);\n        await poll();",
-  "new": "        clearTimeout(timer);\n        poll();"
+  "old": "        await reread();",
+  "new": "        reread();"
  },
  {
   "file": "studio-kit.js",
-  "old": "        clearTimeout(timer);\n        await poll();",
-  "new": "        clearTimeout(timer);\n        await read();"
+  "old": "      return poll();",
+  "new": "      return read();"
  },
  {
   "file": "studio-kit.js",
-  "old": "        clearTimeout(timer);\n        await poll();",
-  "new": "        await poll();"
+  "old": "      clearTimeout(timer);\n      return poll();",
+  "new": "      return poll();"
+ },
+ {
+  "old": "      await studioVisit.reread();",
+  "new": "      await studioVisit.view().catch(() => {});"
+ },
+ {
+  "old": "block('The model remembers', h('p', { class: 'warn' }, 'This studio is older",
+  "new": "block('The model remembers (0)', h('p', { class: 'warn' }, 'This studio is older"
+ },
+ {
+  "old": "  if (!view.prefs) return block(",
+  "new": "  if (!view.prefs?.length) return block("
+ },
+ {
+  "old": "  if (!view.prefs?.some(",
+  "new": "  if (state.tab === 'policy' && !view.prefs?.some("
+ },
+ {
+  "old": "    try {\n      await studioVisit.forget(id);",
+  "new": "    toast('Removed the line.');\n    try {\n      await studioVisit.forget(id);"
+ },
+ {
+  "old": "  return points.length > ORIGIN_CHARS ?",
+  "new": "  return text.trim().length > ORIGIN_CHARS ?"
+ },
+ {
+  "old": "Restart the studio and reload this page.'), failed);",
+  "new": "Restart the studio and reload this page.'));"
+ },
+ {
+  "old": "    els.toast.hidden = true;\n    try {",
+  "new": "    try {"
+ },
+ {
+  "old": "      await studioVisit.forget(id);\n    } catch (error) {",
+  "new": "      Promise.resolve().then(() => toast('Removed the line.'));\n      await studioVisit.forget(id);\n    } catch (error) {\n      els.toast.textContent = '';\n      clearTimeout(toastTimer);"
+ },
+ {
+  "old": "  els.toast.hidden = false;",
+  "new": "  els.toast.hidden = true;"
+ },
+ {
+  "old": "!view.prefs?.some((pref) => pref.id === studio.forgetting)",
+  "new": "view.prefs?.length < before?.prefs?.length && !view.prefs.some((pref) => pref.id === studio.forgetting)"
+ },
+ {
+  "old": "      await studioVisit.reread();",
+  "new": "      await studioVisit.view().catch(() => setTimeout(() => studioVisit.view().catch(() => {}), 2000));"
  }
 ]

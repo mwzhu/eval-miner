@@ -124,7 +124,8 @@ const StudioKit = (() => {
 
   // One stay on one eval set, or on the page that makes a new one. Everything an action waits for goes through
   // the visit it started in, so an action can only ever touch the place it began:
-  //   - after `leave()` nothing more is sent, and whatever was on its way ends in `Gone`.
+  //   - after `leave()` nothing more is sent, and whatever was on its way ends in `Gone`. The read of `reread()`,
+  //     which `forget` also ends with, is the exception: it never throws, so it ends quietly.
   //   - every view the page may show is handed to `onView`, newest last. A read that was sent before the page
   //     took a newer answer is dropped: it resolves to null. A write always gets its own answer back, and when
   //     a newer answer was taken first, that answer stays on the page and the view is read again. The view is
@@ -205,8 +206,16 @@ const StudioKit = (() => {
       }
     }
 
+    // The view is read again now, in place of the read that was planned. It never throws: a read that failed
+    // is told to `onError`, so the page that asks again itself goes on asking.
+    function reread() {
+      clearTimeout(timer);
+      return poll();
+    }
+
     return {
       view: read,
+      reread,
       upload: (upload) => write('/files', upload),
       remove: (fileId) => write(`/files/${encodeURIComponent(fileId)}/remove`, {}),
       plan: (plan) => write('/plan', plan),
@@ -218,8 +227,7 @@ const StudioKit = (() => {
       // that fails after that is asked again like any other read, and is no failure of the removal.
       async forget(id) {
         await here(() => request('POST', `${at}/prefs/${encodeURIComponent(id)}/forget`, {}));
-        clearTimeout(timer);
-        await poll();
+        await reread();
       },
       home: () => here(() => request('GET', '/api/home')),
       // The new eval set becomes the place of this visit.

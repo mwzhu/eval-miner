@@ -2240,10 +2240,12 @@ const HEALTH = { trust: 0.82, target: 0.9, ready: false, cases_in: 2, claims_in:
 
 // Every receipt this server sends carries a suggestion, the receipt of an edit, a landing and an undo too. The
 // studio strips those, and the page must not lean on that.
-// `down` names the routes that give no answer at all, as when the app is not running. `working` is how many
-// instructions the studio view says the model works on. `versions` is the version history.
+// `down` names the routes that give no answer at all, as when the app is not running. `unheard` names the routes
+// that do their work and whose answer is lost on the way. `held` names the routes that wait, before they do
+// their work, until the check calls `release`. `working` is how many instructions the studio view says the
+// model works on. `versions` is the version history.
 function studioServer(rows) {
-  const srv = { seq: 1, tag: 1, rows, judged: new Map(), before: new Map(), toLand: 0, refuse: false, posts: [], down: new Set(), working: 0, job: null, said: [], versions: [], asked: [], studio: {}, forgotten: new Set(), sorry: '' };
+  const srv = { seq: 1, tag: 1, rows, judged: new Map(), before: new Map(), toLand: 0, refuse: false, posts: [], down: new Set(), unheard: new Set(), held: new Set(), waiting: [], working: 0, job: null, said: [], versions: [], asked: [], studio: {}, forgotten: new Set(), sorry: '' };
   const state = () => ({
     run: 'a', spec_name: '', reviewer: 'dana', seq: srv.seq, version: 1, health: HEALTH, funnel: { episodes: 2, admitted: 2, rejected: 0 }, problems: [], rebase: null, model: null,
     facets: { case: [], claim: [{ name: 'difficulty', label: 'difficulty', values: ['easy', 'hard'], editable: true }], draft: [] },
@@ -2340,6 +2342,7 @@ function studioServer(rows) {
     const name = `${init.method} ${at}`;
     srv.asked.push(name);
     if (srv.down.has(name)) throw new TypeError('no answer');
+    if (srv.held.has(name)) await new Promise((go) => srv.waiting.push(go));
     if (init.method === 'POST') srv.posts.push(at);
     const body = init.body === undefined ? undefined : JSON.parse(init.body);
     // One judgement the server does not take: the request was wrong, and nothing is recorded.
@@ -2354,8 +2357,13 @@ function studioServer(rows) {
       if (srv.sorry) return { ok: false, status: 404, text: async () => JSON.stringify({ say: srv.sorry }) };
     }
     const data = forgot ? forget(forgot[1]) : at.startsWith('/api/card/case:') ? card(at.slice('/api/card/case:'.length)) : routes[name]?.(body);
+    if (srv.unheard.has(name)) throw new TypeError('no answer');
     const status = data === undefined ? 404 : name === 'POST /api/studio/say' ? 202 : 200;
     return { ok: data !== undefined, status, text: async () => JSON.stringify(data ?? { say: `Nothing answers ${name}.` }) };
+  };
+  srv.release = () => {
+    srv.held.clear();
+    for (const go of srv.waiting.splice(0)) go();
   };
   return srv;
 }
@@ -2538,17 +2546,24 @@ check('the Policy screen of an eval set names no author for a new version, and s
 
 // ---- Policy: what the model remembers from the instructions
 
+// The oldest line is first. When what the model is told is full, the oldest lines are the ones left out.
 const PREFS = [
-  { id: 'p1', say: 'Keep answers short.', text: 'Make this one shorter. From now on keep every answer short.', told: true },
-  { id: 'p2', say: 'Name the season in every question.', text: 'always name the season', told: false },
+  { id: 'p1', say: 'Keep answers short.', text: 'Make this one shorter. From now on keep every answer short.', told: false },
+  { id: 'p2', say: 'Name the season in every question.', text: 'always name the season', told: true },
 ];
 const THIRD = { id: 'p3', say: 'Use plain words.', text: 'plain words please', told: true };
+// The server lists the newest lines up to its limit. A line more pushes the oldest one off the list, and the
+// oldest one is listed again when a newer line goes.
+const SIX = [1, 2, 3, 4, 5, 6].map((n) => ({ id: `s${n}`, say: `Wish ${n}.`, text: `wish ${n}`, told: true }));
+const SEVENTH = { id: 's7', say: 'Wish 7.', text: 'wish 7', told: true };
 const BRIEF = [
   { say: 'Task: Rules of the game', source: 'plan', note: null },
-  { say: 'Preference: Keep answers short.', source: 'pref:p1', note: null },
+  { say: 'Preference: Name the season in every question.', source: 'pref:p2', note: null },
 ];
 const NOT_TOLD = 'The model is not told this now, because what it is told is full. Retire a lesson you no longer need to make room.';
 const ASK = 'Remove this line? There is no undo.';
+const NO_ANSWER = 'The app did not answer. Check that it is still running, then try again.';
+const OLDER = 'This studio is older than the page. It cannot show the full list here. Restart the studio and reload this page.';
 const RUNNING = { id: 'j1', kind: 'generate', state: 'running', say: 'Writing examples', steps: [], started: '2026-01-01T00:00:00Z', finished: null, written: 0, left_out: 0, failed_asks: 0, error: '' };
 const policyBlock = (p, title) => classed(p.dom.body, 'block').find((one) => one.querySelectorAll('h2')[0].textContent.startsWith(title)) ?? null;
 // The block as the expert reads it: its title, the sentences outside the list, and the sentences of each line.
@@ -2567,7 +2582,12 @@ function remembered(p) {
 const told = (p) => classed(p.dom.body, 'brief').flatMap((list) => list.querySelectorAll('li')).map((line) => [line.querySelectorAll('p')[0].textContent, classed(line, 'brief-from')[0].textContent]);
 const forgets = (srv) => srv.posts.filter((at) => at.includes('/prefs/'));
 const focused = (p) => p.dom.document.activeElement.dataset?.fid ?? null;
-const toasted = (p) => p.dom.document.getElementById('toast').textContent;
+// The toast as the expert sees it: its words while it shows, and none once it is taken away.
+const toasted = (p) => {
+  const toast = p.dom.document.getElementById('toast');
+  return toast.hidden ? '' : toast.textContent;
+};
+const views = (srv) => srv.asked.filter((name) => name === 'GET /api/studio').length;
 const policyOf = async (studio, job = null) => {
   const srv = studioServer([row('f1'), row('f2')]);
   srv.studio = studio;
@@ -2581,24 +2601,24 @@ check('the Policy screen lists what the model remembers: each line, the words it
   const { p } = await policyOf({ prefs: PREFS, brief: BRIEF });
   same(remembered(p), {
     title: 'The model remembers (2)',
-    says: ['Lasting wishes the model took from your instructions. Each line is told to the model every time it writes or rewrites examples, unless the line says otherwise.'],
+    says: ['The newest lasting wishes the model took from your instructions. The model is told each line each time it starts to write or rewrite examples, unless the line says it is not told.'],
     items: [
-      ['Keep answers short.', 'From your instruction Make this one shorter. From now on keep every answer short.'],
-      ['Name the season in every question.', 'From your instruction always name the season', NOT_TOLD],
+      ['Keep answers short.', 'From your instruction Make this one shorter. From now on keep every answer short.', NOT_TOLD],
+      ['Name the season in every question.', 'From your instruction always name the season'],
     ],
     buttons: [['remember:p1', 'Remove', true], ['remember:p2', 'Remove', true]],
   }, 'the block, with a warning on the line the brief had no room for');
-  same(told(p), [['Task: Rules of the game', 'From the plan'], ['Preference: Keep answers short.', 'Remembered from your instruction']],
-    'and the same line in "What the model is told" says where it is from');
+  same(told(p), [['Task: Rules of the game', 'From the plan'], ['Preference: Name the season in every question.', 'Remembered from your instruction']],
+    'and the line the model is told says in "What the model is told" where it is from');
   const titles = classed(p.dom.body, 'policy-main')[0].querySelectorAll('h2').map((one) => one.textContent);
   same(titles.slice(0, 3), ['Lessons (0 of 12)', 'Waiting lessons (0)', 'The model remembers (2)'], 'it stands right under the lessons');
 });
 
 check('with nothing remembered, the Policy screen says how a line comes to be there, and a mined run has no such block', async () => {
-  const { p } = await policyOf({});
+  const { p } = await policyOf({ prefs: [] });
   same(remembered(p), {
     title: 'The model remembers (0)',
-    says: ['Nothing yet. When an instruction about one example or the whole set states a lasting wish, the model may keep it. It is then listed here and told to the model each time it writes or rewrites examples. A request for new examples adds none.'],
+    says: ['Nothing yet. When an instruction about one example or the whole set states a lasting wish, the model may keep it. The newest ones are listed here. The model is told a listed wish each time it starts to write or rewrite examples, as long as there is room for it. A request for new examples adds none.'],
     items: [],
     buttons: [],
   }, 'the empty block');
@@ -2608,13 +2628,15 @@ check('with nothing remembered, the Policy screen says how a line comes to be th
     { id: 'p4', say: 'Be kind.', text: '  ', told: true },
     { id: 'p5', say: 'Be brief.', text: `${'w'.repeat(239)}😀${'x'.repeat(40)}`, told: true },
     { id: 'p6', say: 'Be exact.', text: `  ${'w'.repeat(240)}  `, told: true },
+    { id: 'p7', say: 'Be warm.', text: `${'w'.repeat(239)}😀`, told: true },
   ] });
   same(remembered(long.p).items, [
     ['Be plain.', `From your instruction ${'w'.repeat(240)}…`],
     ['Be kind.'],
     ['Be brief.', `From your instruction ${'w'.repeat(239)}😀…`],
     ['Be exact.', `From your instruction ${'w'.repeat(240)}`],
-  ], 'long words are cut short between two characters, a line with no words names none, and words that fit are not cut');
+    ['Be warm.', `From your instruction ${'w'.repeat(239)}😀`],
+  ], 'long words are cut short between two characters, a line with no words names none, and words that fit are not cut, with a character of two code units counted once');
   const mined = studioPage(minedServer(), { pathname: '/', hash: '#policy' });
   await mined.rest();
   same(policyBlock(mined, 'The model remembers'), null, 'a mined run has no model that remembers');
@@ -2633,6 +2655,26 @@ check('before the set is read, the Policy screen does not say that the model rem
   same([remembered(p).title, remembered(p).items.length], ['The model remembers (2)', 2], 'and the list once the app answers');
 });
 
+check('a studio older than the page sends no list, and the Policy screen says so in place of a count or "Nothing yet"', async () => {
+  const { p } = await policyOf({});
+  same(remembered(p), {
+    title: 'The model remembers',
+    says: [OLDER],
+    items: [],
+    buttons: [],
+  }, 'the block of a view with no list');
+
+  // An older studio took the place of this one while a question was open, and it refuses the removal.
+  const back = await policyOf({ prefs: PREFS, brief: BRIEF });
+  back.p.need('remember:p1').click();
+  back.srv.studio = {};
+  back.srv.sorry = 'There is no such instruction.';
+  back.p.need('remember:yes:p1').click();
+  await back.p.rest();
+  same(remembered(back.p), { title: 'The model remembers', says: [OLDER, 'There is no such instruction.'], items: [], buttons: [] },
+    'the view that comes after the refusal has no list, and the sentence of the server stands under the notice');
+});
+
 check('Remove on the Policy screen asks first, then the server forgets the line and the page reads the set again', async () => {
   const { srv, p } = await policyOf({ prefs: PREFS, brief: BRIEF });
 
@@ -2640,7 +2682,7 @@ check('Remove on the Policy screen asks first, then the server forgets the line 
   await p.rest();
   same([forgets(srv), remembered(p).items[0], remembered(p).buttons, focused(p)], [
     [],
-    ['Keep answers short.', 'From your instruction Make this one shorter. From now on keep every answer short.', ASK],
+    ['Keep answers short.', 'From your instruction Make this one shorter. From now on keep every answer short.', NOT_TOLD, ASK],
     [['remember:yes:p1', 'Remove the line', true], ['remember:no:p1', 'Cancel', true], ['remember:p2', 'Remove', true]],
     'remember:yes:p1',
   ], 'the first press asks, sends nothing, and puts the focus on the answer');
@@ -2651,20 +2693,25 @@ check('Remove on the Policy screen asks first, then the server forgets the line 
 
   p.need('remember:p1').click();
   const before = srv.asked.length;
+  srv.held.add('POST /api/studio/prefs/p1/forget');
   p.need('remember:yes:p1').click();
-  same(remembered(p).buttons, [['remember:yes:p1', 'Removing…', false], ['remember:no:p1', 'Cancel', false], ['remember:p2', 'Remove', false]], 'while the server works, every button of the block is off');
+  await p.rest();
+  same([remembered(p).buttons, toasted(p)], [[['remember:yes:p1', 'Removing…', false], ['remember:no:p1', 'Cancel', false], ['remember:p2', 'Remove', false]], ''],
+    'while the server works, every button of the block is off, and the page does not say yet that the line is removed');
   p.need('remember:yes:p1').click();
+  srv.release();
   await p.rest();
   same(srv.asked.slice(before), ['POST /api/studio/prefs/p1/forget', 'GET /api/studio', 'GET /api/studio/stream'],
     'one request forgets it however often the button is pressed, then the set is read again, and so is the stream that lists the same lines');
-  same([remembered(p).title, remembered(p).items, told(p)], ['The model remembers (1)', [['Name the season in every question.', 'From your instruction always name the season', NOT_TOLD]], [['Task: Rules of the game', 'From the plan']]],
-    'the line is gone from the block and from what the model is told');
-  same([toasted(p), focused(p)], ['Removed the line.', 'remember:p2'], 'the page says so, and the focus goes to the next line');
+  same([remembered(p).title, remembered(p).items, told(p).map(([say]) => say)], ['The model remembers (1)', [['Name the season in every question.', 'From your instruction always name the season']], ['Task: Rules of the game', 'Preference: Name the season in every question.']],
+    'the line is gone from the block, and what the model is told still holds the line that is left');
+  same([toasted(p), focused(p)], ['Removed the line.', 'remember:p2'], 'once the server has answered the page says so, and the focus goes to the next line');
 
   p.need('remember:p2').click();
   p.need('remember:yes:p2').click();
   await p.rest();
-  same([remembered(p).title, focused(p)], ['The model remembers (0)', 'tab:policy'], 'after the last line the focus goes to the tab');
+  same([remembered(p).title, told(p), focused(p)], ['The model remembers (0)', [['Task: Rules of the game', 'From the plan']], 'tab:policy'],
+    'the last line is gone from the block and from what the model is told, and the focus goes to the tab');
 });
 
 check('after a line is removed the focus goes to the line that took its place', async () => {
@@ -2704,27 +2751,90 @@ check('a line is removed although the read after it has no answer: the page says
 });
 
 check('a read that comes while the question is open leaves it open, and a line that goes away takes its question with it', async () => {
-  const { srv, p } = await policyOf({ prefs: PREFS, brief: BRIEF }, RUNNING);
-  p.need('remember:p1').click();
+  const { srv, p } = await policyOf({ prefs: SIX }, RUNNING);
+  const later = SIX.slice(1).map((one) => `remember:${one.id}`);
+  p.need('remember:s1').click();
   await p.dom.tick();
   await p.rest();
-  same([remembered(p).buttons.map(([fid]) => fid), focused(p)], [['remember:yes:p1', 'remember:no:p1', 'remember:p2'], 'remember:yes:p1'], 'the page read the set again, and the question and the focus are where they were');
+  same([remembered(p).buttons.map(([fid]) => fid), focused(p)], [['remember:yes:s1', 'remember:no:s1', ...later], 'remember:yes:s1'], 'the page read the set again, and the question and the focus are where they were');
 
-  // Another window removed the line, and later a newer line. The first line is then listed again.
-  srv.studio = { prefs: [PREFS[1]], brief: [BRIEF[0]] };
+  // A newer line arrives, so the oldest one is off the list, which is as long as before. Then another window
+  // removes the newer line, and the oldest one is listed again.
+  srv.studio = { prefs: [...SIX.slice(1), SEVENTH] };
   await p.dom.tick();
   await p.rest();
-  same(remembered(p).buttons.map(([fid]) => fid), ['remember:p2'], 'the line is gone, and so is its question');
-  srv.studio = { prefs: PREFS, brief: BRIEF };
+  same(remembered(p).buttons.map(([fid]) => fid), [...later, 'remember:s7'], 'the line is off the list, and so is its question');
+  srv.studio = { prefs: SIX };
   await p.dom.tick();
   await p.rest();
-  same(remembered(p).buttons, [['remember:p1', 'Remove', true], ['remember:p2', 'Remove', true]], 'when the line is listed again, the old question does not come back with it');
+  same(remembered(p).buttons, SIX.map((one) => [`remember:${one.id}`, 'Remove', true]), 'when the line is listed again, the old question does not come back with it');
+});
+
+check('a question whose line went away while another screen was open does not come back with the line', async () => {
+  const { srv, p } = await policyOf({ prefs: SIX }, RUNNING);
+  p.need('remember:s1').click();
+  p.need('tab:stream').click();
+  await p.rest();
+  // A newer line pushes the oldest one off the list, and then another window removes the newer line. Both
+  // views come while Examples is open, and both list as many lines as before.
+  srv.studio = { prefs: [...SIX.slice(1), SEVENTH] };
+  await p.dom.tick();
+  await p.rest();
+  srv.studio = { prefs: SIX };
+  await p.dom.tick();
+  await p.rest();
+  p.need('tab:policy').click();
+  await p.rest();
+  same(remembered(p).buttons, SIX.map((one) => [`remember:${one.id}`, 'Remove', true]), 'back on Policy the line is listed again, with no question open on it');
+});
+
+check('a removal that fails is followed by reads until the app answers, so a line the server forgot all the same goes from the list', async () => {
+  const { srv, p } = await policyOf({ prefs: PREFS, brief: BRIEF });
+  // The server forgets the line, its answer is lost on the way, and the read after it has no answer.
+  srv.unheard.add('POST /api/studio/prefs/p1/forget');
+  srv.down.add('GET /api/studio');
+  p.need('remember:p1').click();
+  p.need('remember:yes:p1').click();
+  await p.rest();
+  same([remembered(p).says.slice(1), remembered(p).buttons.map(([fid]) => fid), toasted(p), p.dom.timers.size],
+    [[NO_ANSWER], ['remember:yes:p1', 'remember:no:p1', 'remember:p2'], '', 1],
+    'the page cannot know that the line is forgotten: it says the app did not answer, keeps the question, and plans to read again');
+  const reads = views(srv);
+  await p.dom.tick();
+  await p.rest();
+  same([views(srv) - reads, remembered(p).buttons.map(([fid]) => fid), p.dom.timers.size], [1, ['remember:yes:p1', 'remember:no:p1', 'remember:p2'], 1],
+    'the read it planned has no answer either: one request, the old list, and another read is planned');
+  srv.down.clear();
+  await p.dom.tick();
+  await p.rest();
+  same([remembered(p).title, remembered(p).buttons, p.dom.timers.size], ['The model remembers (1)', [['remember:p2', 'Remove', true]], 0],
+    'the read that answers shows the list without the line and without its question, and nothing more is asked');
+
+  const refused = await policyOf({ prefs: PREFS, brief: BRIEF });
+  // The set was replaced, so the server does not know the instruction, and the read after the refusal has no answer.
+  refused.srv.studio = { prefs: [PREFS[1]], brief: BRIEF };
+  refused.srv.sorry = 'There is no such instruction.';
+  refused.srv.down.add('GET /api/studio');
+  refused.p.need('remember:p1').click();
+  refused.p.need('remember:yes:p1').click();
+  await refused.p.rest();
+  same([remembered(refused.p).says.slice(1), remembered(refused.p).buttons.map(([fid]) => fid), refused.p.dom.timers.size],
+    [['There is no such instruction.'], ['remember:yes:p1', 'remember:no:p1', 'remember:p2'], 1],
+    'after a refusal the page shows the old list for now, and plans to read again');
+  await refused.p.dom.tick();
+  await refused.p.rest();
+  same([remembered(refused.p).buttons.map(([fid]) => fid), refused.p.dom.timers.size], [['remember:yes:p1', 'remember:no:p1', 'remember:p2'], 1],
+    'the read it planned has no answer either, and another read is planned');
+  refused.srv.down.clear();
+  await refused.p.dom.tick();
+  await refused.p.rest();
+  same(remembered(refused.p).buttons, [['remember:p2', 'Remove', true]], 'the read that answers shows the list the server has now');
 });
 
 check('a line that is gone when Remove is pressed: the page shows the list as it is now, and says what the server said when it refuses', async () => {
   const { srv, p } = await policyOf({ prefs: PREFS, brief: BRIEF });
   // Another window removed the first line. The server forgets a line a second time without a complaint.
-  srv.studio = { prefs: [PREFS[1]], brief: [BRIEF[0]] };
+  srv.studio = { prefs: [PREFS[1]], brief: BRIEF };
   srv.forgotten.add('p1');
   p.need('remember:p1').click();
   p.need('remember:yes:p1').click();
@@ -2734,14 +2844,14 @@ check('a line that is gone when Remove is pressed: the page shows the list as it
 
   const other = await policyOf({ prefs: PREFS, brief: BRIEF });
   // The set was replaced, and the server does not know the instruction.
-  other.srv.studio = { prefs: [PREFS[1]], brief: [BRIEF[0]] };
+  other.srv.studio = { prefs: [PREFS[1]], brief: BRIEF };
   other.srv.sorry = 'There is no such instruction.';
   other.p.need('remember:p1').click();
   other.p.need('remember:yes:p1').click();
   await other.p.rest();
   const shown = remembered(other.p);
-  same([shown.title, shown.says.slice(1), shown.buttons, focused(other.p)], ['The model remembers (1)', ['There is no such instruction.'], [['remember:p2', 'Remove', true]], 'remember:p2'],
-    'the sentence of the server, under the list the server has now, with the focus on the line that is left');
+  same([shown.title, shown.says.slice(1), shown.buttons, toasted(other.p), focused(other.p)], ['The model remembers (1)', ['There is no such instruction.'], [['remember:p2', 'Remove', true]], '', 'remember:p2'],
+    'the sentence of the server, under the list the server has now, no word of a removal, and the focus on the line that is left');
   same(policyBlock(other.p, 'The model remembers').querySelectorAll('p.error').map((one) => one.attrs.role), ['alert'], 'and the sentence is read out');
 
   const down = await policyOf({ prefs: PREFS, brief: BRIEF });
@@ -2749,14 +2859,33 @@ check('a line that is gone when Remove is pressed: the page shows the list as it
   down.p.need('remember:p2').click();
   down.p.need('remember:yes:p2').click();
   await down.p.rest();
-  same([remembered(down.p).says.slice(1), remembered(down.p).buttons.map(([fid]) => fid), focused(down.p)],
-    [['The app did not answer. Check that it is still running, then try again.'], ['remember:p1', 'remember:yes:p2', 'remember:no:p2'], 'remember:yes:p2'],
+  same([remembered(down.p).says.slice(1), remembered(down.p).buttons.map(([fid]) => fid), toasted(down.p), focused(down.p)],
+    [[NO_ANSWER], ['remember:p1', 'remember:yes:p2', 'remember:no:p2'], '', 'remember:yes:p2'],
     'when the app does not answer, the question stays open with the focus on its answer, so the answer can be given again');
   down.srv.down.clear();
   down.p.need('remember:yes:p2').click();
   await down.p.rest();
   same([remembered(down.p).title, remembered(down.p).says.length, forgets(down.srv)], ['The model remembers (1)', 1, ['/api/studio/prefs/p2/forget']],
     'and given again once the app answers, it removes the line and takes the sentence away');
+});
+
+check('a removal that starts takes away "Removed the line." from the one before, so it never stands beside a refusal', async () => {
+  const { srv, p } = await policyOf({ prefs: [...PREFS, THIRD], brief: BRIEF });
+  p.need('remember:p1').click();
+  p.need('remember:yes:p1').click();
+  await p.rest();
+  same(toasted(p), 'Removed the line.', 'the first removal worked, and the page says so');
+
+  // The expert removes another line while that sentence still shows. The server takes its time, then refuses.
+  srv.sorry = 'There is no such instruction.';
+  srv.held.add('POST /api/studio/prefs/p2/forget');
+  p.need('remember:p2').click();
+  p.need('remember:yes:p2').click();
+  await p.rest();
+  same([remembered(p).buttons[0], toasted(p)], [['remember:yes:p2', 'Removing…', false], ''], 'while the second removal is on its way, the sentence about the first one is gone');
+  srv.release();
+  await p.rest();
+  same([remembered(p).says.slice(1), toasted(p)], [['There is no such instruction.'], ''], 'the server refused, and the page says that and nothing of a removal');
 });
 
 const MINED = JSON.parse(readFileSync(join(dirname(fileURLToPath(import.meta.url)), 'mined_run.json'), 'utf8'));

@@ -129,7 +129,12 @@ The instruction's state becomes `undone` and `undo` false.
 
 ### Preferences
 A preference is the `remember` of an instruction that is landed or answered and not undone or forgotten, at most `PREF_CHARS` characters.
-The newest `MAX_PREFS` go into the brief of every later ask. The brief keeps its 4,000 character ceiling.
+The list of preferences is the newest `MAX_PREFS` of them in the order their instructions were typed, not the order in which the model
+answered. So the preference of an instruction that ran slowly is not listed while `MAX_PREFS` newer instructions have one. The brief of
+every run that starts later takes the list from the newest line back. It stops at the first preference that does not fit, also when an
+older, shorter one would fit, so the lines that are not told are the oldest of the list. A run keeps the brief it started with, so a
+preference learned while a rewrite of the whole set runs is not in the later asks of that rewrite. The brief keeps its 4,000 character
+ceiling.
 
 The page lists them in two places, from two views of the same lines. The dock reads `StreamView.prefs` ("The model remembers N", with
 Remove). The Policy screen reads `StudioView.prefs`, a `PrefView` per line: the line, `text` (the words of the instruction it came from)
@@ -137,9 +142,15 @@ and `told` (false when the brief had no room for the line, so the next ask goes 
 (N)" under the lessons, a warning on a line that is not told, and Remove with a question first, because forgetting has no undo. Both
 places post `/prefs/<id>/forget`. The route answers with the stream, so the Policy screen reads the studio view again after it. The line
 is forgotten once the route has answered. A read that fails after that is asked again like any other read, and the page still says the
-line is removed. After a removal the focus goes to the line that took its place. A question about a line that is no longer listed is
-closed. Before the first read of the set the block names no count. In "What the model is told" a preference line reads "Remembered from
-your instruction".
+line is removed. When the route refuses or gives no answer, the page says so and reads the view again, because the server may have
+forgotten the line all the same. A read that fails then is asked again too, so the page comes to show the list the server has. The
+question stays open while the line is listed. A removal that starts on Policy takes away a toast that is showing, so "Removed the line."
+from the removal before never stands beside a failure. After a removal the focus goes to the line that took its place. A question about a
+line that is no longer listed is closed when the view arrives, whichever screen is open. Before the first read of the set the block names
+no count. A view with no `prefs` is from a server older than the page. The block then names no count, says that this studio cannot show
+the full list, and says to restart the studio and reload the page. What the server said about a removal is shown under that notice too.
+The sentences of the block speak of the newest wishes only. They promise a line to work that starts later, and only while the brief has
+room. In "What the model is told" a preference line reads "Remembered from your instruction".
 
 ### Offers
 A note from before the stream (a `Judgement.text` or a `Request` note with a seq above `read_through`) that has no instruction folder
@@ -348,11 +359,28 @@ Where the code differs from the text above, and why the design still holds.
 - A wish the expert typed becomes a preference only when the model replies with `remember`. Policy has no way to add one by hand.
   A request for new examples never adds one.
 - Two instructions can leave the same sentence. Each is its own line, and the lines are not merged.
-- With more than `MAX_PREFS` standing preferences the oldest are not listed. One comes back when a newer one is removed.
-- When a read removes the line whose question is open, the focus falls to the page. Other parts of the page behave the same way.
+- With more than `MAX_PREFS` standing preferences the oldest, by the order their instructions were typed, are not listed. One comes back
+  when a newer one is removed.
+- When a read removes the line whose question is open, the focus falls to the page. The read that is asked again after a failed removal
+  does the same when it takes away the line that held the focus. Other parts of the page behave the same way.
+- A redraw drops the focus of a control with no `data-fid`, such as the "All eval sets" link. A reader who moved there while a removal
+  ran is taken back to the block. `keepFocus` works like this on the whole page.
 - Before the first read of the set, "Waiting lessons" and "What the model is told" show their empty form. Only "The model remembers"
   says that it is loading.
-- The buttons of "The model remembers" stay on while another studio call of the Policy screen runs.
+- The buttons of "The model remembers" are off while an action that `studioRun` handles runs, such as a job start or the retiring of a
+  waiting lesson. An action that keeps its own state does not turn them off. A removal started in the dock of Examples is one.
+- After a removal that got no answer, the sentence that the app did not answer stays under the list until the next action that
+  `studioRun` handles, also when a later read shows that the line is gone. Opening or cancelling a question is no such action, so it
+  leaves the sentence.
+- The forget route names a preference by its id alone. If the studio home is replaced by another one with the same project slug and the
+  same preference id while the question is open, the confirmation removes the wish of the other home. The route was like this before.
+- After a removal whose read failed, "Try now" pressed twice while the stream asks again can leave the old list with no timer until the
+  next action. This is the retry logic of the stream, which every read shares.
+- In a visit of `studio-kit.js`, an older read that fails after a newer read was planned can leave two timers when `onError` does not
+  return true. The `onError` of the eval set page returns true.
+- Two calls of a visit can resolve where its other calls end in `Gone`. `reread()` resolves when the visit is left before or during
+  its read, because `poll()` swallows `Gone`. `forget` reads through `reread()`, so it resolves when the visit is left during the read
+  that follows the forget.
 - After a judgement that has suggestions, the "Saved" block can cover up to 45% of the example until the expert moves on.
 - The sentences of the jobs from before the stream (plan, generate, revise, import) still quote the raw reason of a failed model call.
 - Two tabs on one eval set: an editor that is open in one tab can lose its text when the other tab removes that example.
