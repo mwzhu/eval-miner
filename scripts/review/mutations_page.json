@@ -1,0 +1,1589 @@
+[
+ {
+  "old": "    if (!seen || (seen.stands !== false && entry.stands === false)) rows.set(entry.row.key, entry);",
+  "new": "    rows.set(entry.row.key + rows.size, entry);"
+ },
+ {
+  "old": "    if (!seen || (seen.stands !== false && entry.stands === false)) rows.set(entry.row.key, entry);",
+  "new": "    if (!seen) rows.set(entry.row.key, entry);"
+ },
+ {
+  "old": "    if (!seen || (seen.stands !== false && entry.stands === false)) rows.set(entry.row.key, entry);",
+  "new": "    rows.set(entry.row.key, entry);"
+ },
+ {
+  "old": "distinctRows(exceptions).filter((entry) => entry.stands === false).length;",
+  "new": "distinctRows(exceptions).length;"
+ },
+ {
+  "old": "    exception.stands === false\n      ? h(",
+  "new": "    true\n      ? h("
+ },
+ {
+  "old": "const examples = proposal.flips - proposal.cases_emptied - (proposal.cases_returned || 0);",
+  "new": "const examples = proposal.flips - proposal.cases_emptied;"
+ },
+ {
+  "old": "leavingWords(proposal.cases_emptied + kept)",
+  "new": "leavingWords(proposal.cases_emptied)"
+ },
+ {
+  "old": "emptiedWords(proposal.flips, proposal.cases_emptied, kept)",
+  "new": "emptiedWords(proposal.flips, proposal.cases_emptied)"
+ },
+ {
+  "old": "h('ul', { class: 'exceptions' }, distinctRows(diff.exceptions).map(exceptionRow)),",
+  "new": "h('ul', { class: 'exceptions' }, diff.exceptions.map(exceptionRow)),"
+ },
+ {
+  "old": "const fallen = (exceptions) => distinctRows(exceptions).filter(",
+  "new": "const fallen = (exceptions) => exceptions.filter("
+ },
+ {
+  "old": "    exception.stands === false\n      ? h(",
+  "new": "    either(true, exception.stands === false)\n      ? h("
+ },
+ {
+  "old": "    exception.stands === false\n      ? h(",
+  "new": "    either(exception.stands === false, true)\n      ? h("
+ },
+ {
+  "old": "const fallen = (exceptions) => distinctRows(exceptions).filter(",
+  "new": "const fallen = (exceptions) => either(exceptions, distinctRows(exceptions)).filter("
+ },
+ {
+  "old": "h('ul', { class: 'exceptions' }, distinctRows(diff.exceptions).map(exceptionRow)),",
+  "new": "h('ul', { class: 'exceptions' }, either(diff.exceptions, distinctRows(diff.exceptions)).map(exceptionRow)),"
+ },
+ {
+  "file": "stream.js",
+  "old": "      if (sigs.get(slot) === mark) return false;",
+  "new": "      if (false) return false;"
+ },
+ {
+  "file": "stream.js",
+  "old": "        if (body.firstChild !== editor.el) {",
+  "new": "        if (true) {"
+ },
+ {
+  "file": "stream.js",
+  "old": "      if (root.parentNode !== main) {\n        fill(main, root);",
+  "new": "      if (true) {\n        fill(main, root);"
+ },
+ {
+  "file": "stream.js",
+  "old": "      if (st.landing) return;",
+  "new": "      if (false) return;"
+ },
+ {
+  "file": "stream.js",
+  "old": "      if (view.to_land > 0 && !st.rested) land();",
+  "new": "      if (view.to_land > 0) land();"
+ },
+ {
+  "file": "stream.js",
+  "old": "      if (data.receipt || data.stream.tag !== shown) await deps.landed(data.receipt);",
+  "new": "      if (data.receipt) await deps.landed(data.receipt);"
+ },
+ {
+  "file": "stream.js",
+  "old": "      if (data.receipt || data.stream.tag !== shown) await deps.landed(data.receipt);",
+  "new": "      if (data.stream.tag === null) await deps.landed(data.receipt);"
+ },
+ {
+  "file": "stream.js",
+  "old": "      st.timer = st.fails || busy ? setTimeout(tick, wait) : 0;",
+  "new": "      st.timer = st.fails || view ? setTimeout(tick, wait) : 0;"
+ },
+ {
+  "file": "stream.js",
+  "old": "      if (!tag || tag === st.view?.tag || tag === st.asked || st.reading) return;",
+  "new": "      if (!tag || tag === st.asked || st.reading) return;"
+ },
+ {
+  "file": "stream.js",
+  "old": "      if (!tag || tag === st.view?.tag || tag === st.asked || st.reading) return;",
+  "new": "      if (!tag || tag === st.view?.tag || st.reading) return;"
+ },
+ {
+  "file": "stream.js",
+  "old": "      if (mine < st.taken) return;",
+  "new": "      if (false) return;"
+ },
+ {
+  "file": "stream.js",
+  "old": "        if (event.key !== 'Enter' || event.shiftKey || event.isComposing) return;\n        event.preventDefault();\n        send();\n      },\n      oninput: () => typedInBox(),",
+  "new": "        if (event.key !== 'Enter' || event.isComposing) return;\n        event.preventDefault();\n        send();\n      },\n      oninput: () => typedInBox(),"
+ },
+ {
+  "file": "stream.js",
+  "old": "      if (!model()?.connected || (scope === 'new' ? asked === null : !text)) return;",
+  "new": "      if (!model()?.connected || (scope === 'new' && asked === null)) return;"
+ },
+ {
+  "file": "stream.js",
+  "old": "      if (!model()?.connected || (scope === 'new' ? asked === null : !text)) return;",
+  "new": "      if (scope === 'new' ? asked === null : !text) return;"
+ },
+ {
+  "file": "stream.js",
+  "old": "      box.disabled = !connected;",
+  "new": "      box.disabled = false;"
+ },
+ {
+  "file": "stream.js",
+  "old": "    const scopeNow = (row) => (st.scope === 'new' ? 'new' : st.scope === 'one' && row ? 'one' : 'all');",
+  "new": "    const scopeNow = (row) => (st.scope === 'new' ? 'new' : row ? 'one' : 'all');"
+ },
+ {
+  "file": "stream.js",
+  "old": "        onblur: () => st.editors.get(editor.key) === editor && !editor.saving && commit(editor),",
+  "new": "        onblur: () => !editor.saving && commit(editor),"
+ },
+ {
+  "file": "stream.js",
+  "old": "      if (!reply.say) return;",
+  "new": "      if (true) return;"
+ },
+ {
+  "file": "stream.js",
+  "old": "      if (editor.sent?.text !== text) editor.sent = { text, by: deps.uuid() };",
+  "new": "      editor.sent = { text, by: deps.uuid() };"
+ },
+ {
+  "file": "stream.js",
+  "old": "      if (!dirty(editor)) {",
+  "new": "      if (false) {"
+ },
+ {
+  "file": "stream.js",
+  "old": "          } else if (keys.key === 'Enter' && (field === 'title' || keys.metaKey || keys.ctrlKey) && !keys.isComposing) {",
+  "new": "          } else if (keys.key === 'Enter' && !keys.isComposing) {"
+ },
+ {
+  "file": "stream.js",
+  "old": "onclick: () => undo(current()?.changed?.by) }",
+  "new": "onclick: () => undo(current()?.id) }"
+ },
+ {
+  "file": "stream.js",
+  "old": "  const openRow = (rows, family) => rows.find((row) => row.family === family) ?? null;",
+  "new": "  const openRow = (rows, family) => rows.find((row) => row.id === family) ?? null;"
+ },
+ {
+  "file": "stream.js",
+  "old": "              row.changed && !st.seen.has(row.id) ? h('span', { class: 'stream-mark stream-mark-changed' }, 'Changed') : null,",
+  "new": "              row.changed ? h('span', { class: 'stream-mark stream-mark-changed' }, 'Changed') : null,"
+ },
+ {
+  "file": "stream.js",
+  "old": "      if (event.target?.closest?.('input, textarea, select, [contenteditable]')) return;",
+  "new": "      if (false) return;"
+ },
+ {
+  "file": "stream.js",
+  "old": "        out.push(['del', x[i]]);",
+  "new": "        out.push(['ins', x[i]]);"
+ },
+ {
+  "file": "stream.js",
+  "old": "      const gap = part.op === 'same' && !part.text.trim() && moved(parts[at - 1]) && moved(parts[at + 1]);",
+  "new": "      const gap = false;"
+ },
+ {
+  "file": "stream.js",
+  "old": "    const inSet = rows.filter((row) => row.state !== 'out');",
+  "new": "    const inSet = rows;"
+ },
+ {
+  "file": "stream.js",
+  "old": "    return `${all}${kept ? `, including the ${kept} you kept` : ''}.`;",
+  "new": "    return `${all}.`;"
+ },
+ {
+  "file": "stream.js",
+  "old": "    return { all: rows.length, check: of('check'), kept: of('kept'), out: of('out') };",
+  "new": "    return { all: rows.length, check: of('check'), kept: of('check'), out: of('out') };"
+ },
+ {
+  "file": "stream.js",
+  "old": "  const shown = (rows, filter, open) => rows.filter((row) => filter === 'all' || row.state === filter || row.family === open);",
+  "new": "  const shown = (rows, filter, open) => rows.filter((row) => filter === 'all' || row.state === filter);"
+ },
+ {
+  "old": "const stream = STUDIO\n",
+  "new": "const stream = true\n"
+ },
+ {
+  "old": "const TABS = table(either({ review: 'Review', dataset: 'Dataset', policy: 'Policy' }, { stream: 'Examples', policy: 'Policy' }));",
+  "new": "const TABS = table({ stream: 'Examples', policy: 'Policy' });"
+ },
+ {
+  "old": "  tab: either('review', 'stream'),",
+  "new": "  tab: 'stream',"
+ },
+ {
+  "file": "stream.js",
+  "old": "    if (said.state !== 'landed') return [];",
+  "new": "    if (false) return [];"
+ },
+ {
+  "file": "stream.js",
+  "old": "      said.unkept ? count(said.unkept, 'example you had kept is back in To check, because its text is new.', 'examples you had kept are back in To check, because their text is new.') : '',",
+  "new": "      '',"
+ },
+ {
+  "file": "stream.js",
+  "old": "      const again = Boolean(changed?.was_kept) && row.state === 'check';",
+  "new": "      const again = false;"
+ },
+ {
+  "file": "stream.js",
+  "old": "      const again = Boolean(changed?.was_kept) && row.state === 'check';",
+  "new": "      const again = Boolean(changed?.was_kept);"
+ },
+ {
+  "file": "stream.js",
+  "old": "      const again = Boolean(changed?.was_kept) && row.state === 'check';",
+  "new": "      const again = row.state === 'check';"
+ },
+ {
+  "file": "stream.js",
+  "old": "      if (typeof saved.draft === 'string') draft = saved.draft.slice(0, SAY_CHARS);",
+  "new": "      if (false) draft = saved.draft.slice(0, SAY_CHARS);"
+ },
+ {
+  "file": "stream.js",
+  "old": "diffs: [...st.diffs], draft: box.value, outbox }));",
+  "new": "diffs: [...st.diffs], outbox }));"
+ },
+ {
+  "file": "stream.js",
+  "old": "      keep();\n      grow();\n      drawFoot();",
+  "new": "      grow();\n      drawFoot();"
+ },
+ {
+  "file": "stream.js",
+  "old": "    box.value = draft;",
+  "new": "    box.value = '';"
+ },
+ {
+  "file": "stream.js",
+  "old": "    const order = [...said].reverse();",
+  "new": "    const order = [...said];"
+ },
+ {
+  "file": "stream.js",
+  "old": "    return { now: order.filter((one) => one === last || UNFINISHED.includes(one.state)), last, earlier: finished.slice(1) };",
+  "new": "    return { now: order, last, earlier: finished.slice(1) };"
+ },
+ {
+  "file": "stream.js",
+  "old": "    return { now: order.filter((one) => one === last || UNFINISHED.includes(one.state)), last, earlier: finished.slice(1) };",
+  "new": "    return { now: order.filter((one) => one === last), last, earlier: finished.slice(1) };"
+ },
+ {
+  "file": "stream.js",
+  "old": "      if (st.more && !lists[st.more].length) st.more = null;",
+  "new": "      if (false) st.more = null;"
+ },
+ {
+  "file": "stream.js",
+  "old": "      els.panel.hidden = !name;",
+  "new": "      els.panel.hidden = false;"
+ },
+ {
+  "file": "stream.js",
+  "old": "      const tight = Boolean(first) && tags.offsetTop > first.offsetTop + first.offsetHeight / 2;",
+  "new": "      const tight = false;"
+ },
+ {
+  "file": "stream.js",
+  "old": "      const tight = Boolean(first) && tags.offsetTop > first.offsetTop + first.offsetHeight / 2;",
+  "new": "      const tight = Boolean(first);"
+ },
+ {
+  "file": "stream.js",
+  "old": "      if (paint(els.judge, bar, card.stamp)) fitJudge();",
+  "new": "      paint(els.judge, bar, card.stamp);"
+ },
+ {
+  "file": "stream.js",
+  "old": "      if (!st.more) deps.focusFid(`more:${name}`);",
+  "new": "      if (false) deps.focusFid(`more:${name}`);"
+ },
+ {
+  "file": "stream.js",
+  "old": "      if (event.key === 'Escape' && st.more) {",
+  "new": "      if (false) {"
+ },
+ {
+  "file": "stream.js",
+  "old": "      deps.present(live);",
+  "new": "      void live;"
+ },
+ {
+  "file": "stream.js",
+  "old": "      const counters = [counter('notes', 'Notes to run'), counter('earlier', 'Earlier instructions'), counter('prefs', 'The model remembers')].filter(Boolean);",
+  "new": "      const counters = [counter('earlier', 'Earlier instructions'), counter('prefs', 'The model remembers')].filter(Boolean);"
+ },
+ {
+  "file": "stream.js",
+  "old": "      st.more = st.more === name ? null : name;",
+  "new": "      st.more = name;"
+ },
+ {
+  "file": "stream.js",
+  "old": "      st.tags = !st.tags;",
+  "new": "      st.tags = true;"
+ },
+ {
+  "old": "          if (flow.phase === 'saved' && !ids.has(exampleOf(key))) state.flows.delete(key);",
+  "new": "          if (false) state.flows.delete(key);"
+ },
+ {
+  "old": "          if (flow.phase === 'saved' && !ids.has(exampleOf(key))) state.flows.delete(key);",
+  "new": "          if (flow.phase === 'saved') state.flows.delete(key);"
+ },
+ {
+  "old": "          if (flow.phase === 'saved' && !ids.has(exampleOf(key))) state.flows.delete(key);",
+  "new": "          if (!ids.has(exampleOf(key))) state.flows.delete(key);"
+ },
+ {
+  "old": "    under: evidence(part),",
+  "new": "    under: null,"
+ },
+ {
+  "file": "stream.js",
+  "old": "      said.failed\n        ? `${count(said.failed,",
+  "new": "      said.skipped && said.failed\n        ? `${count(said.failed,"
+ },
+ {
+  "file": "stream.js",
+  "old": "      const body = { id, family, title, input, answer, points, [editor.field]: value };",
+  "new": "      const body = { id, title, input, answer, points, [editor.field]: value };"
+ },
+ {
+  "file": "stream.js",
+  "old": "      return !row || !sameText(snapOf(row), editor.snap);",
+  "new": "      return false;"
+ },
+ {
+  "file": "stream.js",
+  "old": "      if (moved(editor)) {\n        update();",
+  "new": "      if (false) {\n        update();"
+ },
+ {
+  "file": "stream.js",
+  "old": "      if (moved(editor)) {\n        editor.saving = false;",
+  "new": "      if (false) {\n        editor.saving = false;"
+ },
+ {
+  "file": "stream.js",
+  "old": "        if (asked) deps.focusFid(`editor:over:${editor.field}`);",
+  "new": "        if (false) deps.focusFid(`editor:over:${editor.field}`);"
+ },
+ {
+  "file": "stream.js",
+  "old": "      editor.snap = snapOf(row);\n      if (dirty(editor))",
+  "new": "      if (dirty(editor))"
+ },
+ {
+  "file": "stream.js",
+  "old": "if (sent && other !== editor && sameText(other.snap, editor.snap)) other.snap = snapOf(row);",
+  "new": "if (other !== editor && sameText(other.snap, editor.snap)) other.snap = snapOf(row);"
+ },
+ {
+  "file": "stream.js",
+  "old": "if (sent && other !== editor && sameText(other.snap, editor.snap)) other.snap = snapOf(row);",
+  "new": "if (sent && other !== editor && other.family === family) other.snap = snapOf(row);"
+ },
+ {
+  "file": "stream.js",
+  "old": "if (sent && other !== editor && sameText(other.snap, editor.snap)) other.snap = snapOf(row);",
+  "new": "if (false) other.snap = snapOf(row);"
+ },
+ {
+  "file": "stream.js",
+  "old": "filter((editor) => editor.error || (moved(editor) && dirty(editor)))",
+  "new": "filter((editor) => editor.error || moved(editor))"
+ },
+ {
+  "file": "stream.js",
+  "old": "filter((editor) => editor.error || (moved(editor) && dirty(editor)))",
+  "new": "filter((editor) => editor.error)"
+ },
+ {
+  "file": "stream.js",
+  "old": "        oninput: () => moved(editor) && update(),",
+  "new": "        oninput: () => {},"
+ },
+ {
+  "file": "stream.js",
+  "old": "        const under = moved(editor);",
+  "new": "        const under = false;"
+ },
+ {
+  "file": "stream.js",
+  "old": "      if (reply.status === 409) deps.readStudio();",
+  "new": "      if (false) deps.readStudio();"
+ },
+ {
+  "file": "stream.js",
+  "old": "      if (reply.status === 409) deps.readStudio();",
+  "new": "      if (true) deps.readStudio();"
+ },
+ {
+  "file": "stream.js",
+  "old": "onclick: () => over(shownEditor(field)) }, 'Save my text')",
+  "new": "onclick: () => commit(shownEditor(field)) }, 'Save my text')"
+ },
+ {
+  "file": "stream.js",
+  "old": "onclick: () => close(shownEditor(field)) }, 'Drop my text')",
+  "new": "onclick: () => over(shownEditor(field)) }, 'Drop my text')"
+ },
+ {
+  "file": "stream.js",
+  "old": "      enqueue(say);\n      box.value = '';\n      typedInBox();",
+  "new": "      box.value = '';\n      typedInBox();\n      enqueue(say);"
+ },
+ {
+  "file": "stream.js",
+  "old": "      if (st.outbox.some((one) => one.say.id === say.id)) return;",
+  "new": ""
+ },
+ {
+  "file": "stream.js",
+  "old": "      const head = st.outbox.find((one) => !one.refused);",
+  "new": "      const head = st.outbox[0];"
+ },
+ {
+  "file": "stream.js",
+  "old": "      if (head && !head.down) post(head);",
+  "new": "      if (head) post(head);"
+ },
+ {
+  "file": "stream.js",
+  "old": "      if (st.outbox.some((one) => one.sending)) return;\n",
+  "new": ""
+ },
+ {
+  "file": "stream.js",
+  "old": "      if (st.outbox.some((one) => one.sending)) return;\n      const head = st.outbox.find((one) => !one.refused);\n      if (head && !head.down) post(head);",
+  "new": "      for (const one of st.outbox) if (!one.sending && !one.down && !one.refused) post(one);"
+ },
+ {
+  "file": "stream.js",
+  "old": "      st.outbox = st.outbox.filter((one) => !listed.has(one.say.id));",
+  "new": ""
+ },
+ {
+  "file": "stream.js",
+  "old": "        st.outbox = st.outbox.filter((one) => one !== entry);\n        takeStream(answer.data, mine);",
+  "new": "        takeStream(answer.data, mine);"
+ },
+ {
+  "file": "stream.js",
+  "old": "        entry.down = true;",
+  "new": "        entry.down = false;"
+ },
+ {
+  "file": "stream.js",
+  "old": "      for (const one of st.outbox) one.down = false;",
+  "new": ""
+ },
+ {
+  "file": "stream.js",
+  "old": "        const outbox = st.outbox.map((one) => (one.refused ? { ...one.say, refused: one.refused } : one.say));",
+  "new": "        const outbox = [];"
+ },
+ {
+  "file": "stream.js",
+  "old": "    if (typeof say?.id !== 'string' || !say.id || typeof say.text !== 'string') return null;",
+  "new": "    if (!say) return null;"
+ },
+ {
+  "file": "stream.js",
+  "old": "      box.value = say.text;\n      box.focus();",
+  "new": "      box.focus();"
+ },
+ {
+  "file": "stream.js",
+  "old": "        entry.refused = sorry(answer.data, answer.status);",
+  "new": "        entry.down = true;"
+ },
+ {
+  "file": "stream.js",
+  "old": "      st.outbox.push({ say, sending: false, down: false, refused: '' });\n      keep();",
+  "new": "      st.outbox.push({ say, sending: false, down: false, refused: '' });"
+ },
+ {
+  "file": "stream.js",
+  "old": "        if (came) sync();",
+  "new": "        sync();"
+ },
+ {
+  "file": "stream.js",
+  "old": "        st.asked = '';\n        lost(",
+  "new": "        lost("
+ },
+ {
+  "file": "stream.js",
+  "old": "      const wait = st.fails ? Math.min(POLL_MS * 2 ** (st.fails - 1), RETRY_MS) : POLL_MS;",
+  "new": "      const wait = POLL_MS;"
+ },
+ {
+  "file": "stream.js",
+  "old": "      const wait = st.fails ? Math.min(POLL_MS * 2 ** (st.fails - 1), RETRY_MS) : POLL_MS;",
+  "new": "      const wait = st.fails ? POLL_MS * 2 ** (st.fails - 1) : POLL_MS;"
+ },
+ {
+  "file": "stream.js",
+  "old": "      st.timer = st.fails || busy ? setTimeout(tick, wait) : 0;",
+  "new": "      st.timer = busy ? setTimeout(tick, wait) : 0;"
+ },
+ {
+  "file": "stream.js",
+  "old": "        if (st.fails === fails) found();",
+  "new": "        found();"
+ },
+ {
+  "file": "stream.js",
+  "old": "        if (st.fails === fails) found();",
+  "new": ""
+ },
+ {
+  "file": "stream.js",
+  "old": "        if (st.reading) await st.reading;\n        if (st.fails === fails) found();",
+  "new": "        if (st.fails === fails) found();"
+ },
+ {
+  "file": "stream.js",
+  "old": "      }\n      plan();\n      update();\n    }\n\n    const wake",
+  "new": "      }\n      update();\n    }\n\n    const wake"
+ },
+ {
+  "file": "stream.js",
+  "old": "      st.fails += 1;",
+  "new": "      st.fails = 1;"
+ },
+ {
+  "file": "stream.js",
+  "old": "      st.studio = view;",
+  "new": "      st.studio = view;\n      st.fails = 0;"
+ },
+ {
+  "file": "stream.js",
+  "old": "      if (st.card.status === 'error') loadCard();",
+  "new": ""
+ },
+ {
+  "file": "stream.js",
+  "old": "      clearTimeout(st.timer);\n      tick();",
+  "new": "      clearTimeout(st.timer);"
+ },
+ {
+  "file": "stream.js",
+  "old": "        st.fails\n          ? h('div', { class: 'error', role: 'alert' }",
+  "new": "        st.fails > 1\n          ? h('div', { class: 'error', role: 'alert' }"
+ },
+ {
+  "file": "stream.js",
+  "old": "      .sort(([a, i], [b, j]) => endedAt(b) - endedAt(a) || i - j)",
+  "new": "      .sort(([, i], [, j]) => i - j)"
+ },
+ {
+  "file": "stream.js",
+  "old": "      .sort(([a, i], [b, j]) => endedAt(b) - endedAt(a) || i - j)",
+  "new": "      .sort(([a, i], [b, j]) => endedAt(a) - endedAt(b) || i - j)"
+ },
+ {
+  "file": "stream.js",
+  "old": "    return Number.isNaN(at) ? -Infinity : at;",
+  "new": "    return Number.isNaN(at) ? Infinity : at;"
+ },
+ {
+  "file": "studio-kit.js",
+  "old": "    const overtaken = (mine) => mine <= floor;",
+  "new": "    const overtaken = () => false;"
+ },
+ {
+  "file": "studio-kit.js",
+  "old": "      if (overtaken(mine)) {\n        // The answer",
+  "new": "      if (false) {\n        // The answer"
+ },
+ {
+  "file": "studio-kit.js",
+  "old": "        clearTimeout(timer);\n        poll();\n      } else {",
+  "new": "        clearTimeout(timer);\n      } else {"
+ },
+ {
+  "file": "studio-kit.js",
+  "old": "        if (onError(error.message) !== true) timer = setTimeout(poll, POLL_MS);",
+  "new": "        onError(error.message);"
+ },
+ {
+  "file": "studio-kit.js",
+  "old": "        if (onError(error.message) !== true) timer = setTimeout(poll, POLL_MS);",
+  "new": "        onError(error.message);\n        timer = setTimeout(poll, POLL_MS);"
+ },
+ {
+  "old": "    state.studio.error = error.message;\n    stream.lost();\n    return false;",
+  "new": "    state.studio.error = error.message;\n    return false;"
+ },
+ {
+  "old": "        stream.lost();\n        render();\n        return true;",
+  "new": "        render();\n        return true;"
+ },
+ {
+  "old": "        stream.lost();\n        render();\n        return true;",
+  "new": "        stream.lost();\n        render();"
+ },
+ {
+  "old": "    await studioVisit.view();\n    return true;",
+  "new": "    await studioVisit.view();\n    return false;"
+ },
+ {
+  "old": "    .replace(/(, )?Rebased on the new run/, (_, joined) => (joined ? ', the examples changed' : 'The examples changed'))",
+  "new": "    .replace('Rebased on the new run', 'A new version from the model')"
+ },
+ {
+  "old": "(joined ? ', the examples changed' : 'The examples changed')",
+  "new": "'The examples changed'"
+ },
+ {
+  "old": "  if (!STUDIO) return summary;\n  return summary\n    .replace('Mined set'",
+  "new": "  return summary\n    .replace('Mined set'"
+ },
+ {
+  "old": "              'No lessons yet. A lesson appears when you apply a judgement to similar examples.',",
+  "new": "              'No rules yet. A rule appears when you apply a judgement to similar items.',"
+ },
+ {
+  "old": "    STUDIO ? null : why,",
+  "new": "    null,"
+ },
+ {
+  "file": "stream.js",
+  "old": "      editor.el.focus({ preventScroll: true });\n",
+  "new": ""
+ },
+ {
+  "file": "stream.js",
+  "old": " || document.activeElement?.dataset.fid === `editor:drop:${editor.field}`;",
+  "new": ";"
+ },
+ {
+  "file": "stream.js",
+  "old": "onclick: () => over(shownEditor(field)) }, 'Save my text')",
+  "new": "onclick: () => over(editor) }, 'Save my text')"
+ },
+ {
+  "file": "stream.js",
+  "old": "onclick: () => close(shownEditor(field)) }, 'Drop my text')",
+  "new": "onclick: () => close(editor) }, 'Drop my text')"
+ },
+ {
+  "file": "stream.js",
+  "old": "    const shownEditor = (field) => st.editors.get(editorKey(st.open, field));",
+  "new": "    const shownEditor = (field) => [...st.editors.values()].findLast((editor) => editor.field === field);"
+ },
+ {
+  "file": "stream.js",
+  "old": "      return !row || !sameText(snapOf(row), editor.snap);",
+  "new": "      return row?.id !== editor.snap.id;"
+ },
+ {
+  "file": "stream.js",
+  "old": "if (sent && other !== editor && sameText(other.snap, editor.snap)) other.snap = snapOf(row);",
+  "new": "if (sent && other !== editor && other.family === family && other.snap.id === id) other.snap = snapOf(row);"
+ },
+ {
+  "file": "stream.js",
+  "old": "      newNote?.querySelector('.stream-moved-top')?.scrollIntoView({ block: 'nearest' });\n",
+  "new": ""
+ },
+ {
+  "file": "stream.js",
+  "old": "      newNote?.querySelector('.stream-moved-top')?.scrollIntoView({ block: 'nearest' });",
+  "new": "      newNote?.querySelector('.stream-moved')?.scrollIntoView({ block: 'nearest' });"
+ },
+ {
+  "file": "stream.js",
+  "old": "      newNote?.querySelector('.stream-moved-top')?.scrollIntoView({ block: 'nearest' });",
+  "new": "      newNote?.querySelector('.stream-moved-top')?.scrollIntoView();"
+ },
+ {
+  "file": "stream.js",
+  "old": "      newNote?.querySelector('.stream-moved-top')?.scrollIntoView({ block: 'nearest' });\n      newNote = null;",
+  "new": "      newNote?.querySelector('.stream-moved-top')?.scrollIntoView({ block: 'nearest' });"
+ },
+ {
+  "file": "stream.js",
+  "old": "        if (under && slot.noted !== editor) newNote = foot;",
+  "new": "        if (under) newNote = foot;"
+ },
+ {
+  "file": "stream.js",
+  "old": "        slot.noted = under ? editor : null;",
+  "new": "        if (under) slot.noted = editor;"
+ },
+ {
+  "file": "stream.js",
+  "old": "      paint(foot, null);\n      slot.noted = null;",
+  "new": "      paint(foot, null);"
+ },
+ {
+  "file": "stream.js",
+  "old": "        for (const slot of Object.values(fields)) slot.noted = null;\n",
+  "new": ""
+ },
+ {
+  "file": "stream.js",
+  "old": "      read.scrollTop = 0;\n      settle();\n      update();\n",
+  "new": "      settle();\n      update();\n      read.scrollTop = 0;\n"
+ },
+ {
+  "file": "stream.js",
+  "old": "        const outbox = st.outbox.map((one) => (one.refused ? { ...one.say, refused: one.refused } : one.say));",
+  "new": "        const outbox = st.outbox.map((one) => one.say);"
+ },
+ {
+  "file": "stream.js",
+  "old": "refused: typeof say.refused === 'string' ? say.refused : '' });",
+  "new": "refused: '' });"
+ },
+ {
+  "file": "stream.js",
+  "old": "      if (st.outbox.some((one) => one.sending)) return;\n      const head = st.outbox.find((one) => !one.refused);\n      if (head && !head.down) post(head);",
+  "new": "      const head = st.outbox.find((one) => !one.refused);\n      if (head && !head.sending && !head.down) post(head);"
+ },
+ {
+  "file": "stream.js",
+  "old": "      entry.refused = '';\n      keep();\n",
+  "new": "      entry.refused = '';\n"
+ },
+ {
+  "file": "stream.js",
+  "old": "      if (!answer || (took && !answer.data?.rows)) {\n        entry.down = true;\n        lost();\n      } else if (!took) {",
+  "new": "      if (!answer) {\n        entry.down = true;\n        lost();\n      } else if (!took || !answer.data?.rows) {"
+ },
+ {
+  "file": "stream.js",
+  "old": "      const took = Boolean(answer) && answer.status >= 200 && answer.status < 300;",
+  "new": "      const took = Boolean(answer) && answer.status === 202;"
+ },
+ {
+  "file": "stream.js",
+  "old": "      const took = Boolean(answer) && answer.status >= 200 && answer.status < 300;",
+  "new": "      const took = Boolean(answer);"
+ },
+ {
+  "file": "studio-kit.js",
+  "old": "        if (mine > shown) {",
+  "new": "        if (false) {"
+ },
+ {
+  "file": "studio-kit.js",
+  "old": "        if (mine > shown) {",
+  "new": "        if (true) {"
+ },
+ {
+  "file": "studio-kit.js",
+  "old": "          shown = floor;\n",
+  "new": ""
+ },
+ {
+  "file": "studio-kit.js",
+  "old": "        floor = sent;\n        shown = mine;",
+  "new": "        floor = sent;"
+ },
+ {
+  "file": "studio-kit.js",
+  "old": "      floor = shown = mine;",
+  "new": "      floor = mine;"
+ },
+ {
+  "file": "stream.js",
+  "old": "      before?.(data.stream);\n      takeStream(data.stream, mine);",
+  "new": "      takeStream(data.stream, mine);"
+ },
+ {
+  "file": "stream.js",
+  "old": "      before?.(data.stream);\n      takeStream(data.stream, mine);\n      after?.();",
+  "new": "      takeStream(data.stream, mine);\n      before?.(data.stream);\n      after?.();"
+ },
+ {
+  "file": "stream.js",
+  "old": "      after?.();\n",
+  "new": ""
+ },
+ {
+  "file": "stream.js",
+  "old": "          here = document.activeElement === editor.el;\n          st.editors.delete(editor.key);",
+  "new": "          here = document.activeElement === editor.el;"
+ },
+ {
+  "file": "stream.js",
+  "old": "          here = document.activeElement === editor.el;",
+  "new": "          here = false;"
+ },
+ {
+  "file": "stream.js",
+  "old": "Boolean(changed?.before) && st.diffs.has(row.id);",
+  "new": "Boolean(changed?.before) && !st.diffs.has(row.id);"
+ },
+ {
+  "file": "stream.js",
+  "old": "Boolean(changed?.before) && st.diffs.has(row.id);",
+  "new": "Boolean(changed?.before);"
+ },
+ {
+  "file": "stream.js",
+  "old": "      if (!st.diffs.delete(row.id)) st.diffs.add(row.id);",
+  "new": "      st.diffs.add(row.id);"
+ },
+ {
+  "file": "stream.js",
+  "old": "      if (!st.diffs.delete(row.id)) st.diffs.add(row.id);",
+  "new": "      st.diffs.delete(row.id);"
+ },
+ {
+  "file": "stream.js",
+  "old": "      st.diffs = new Set(saved.diffs ?? []);",
+  "new": "      st.diffs = new Set();"
+ },
+ {
+  "file": "stream.js",
+  "old": "seen: [...st.seen], diffs: [...st.diffs], draft: box.value",
+  "new": "seen: [...st.seen], draft: box.value"
+ },
+ {
+  "file": "stream.js",
+  "old": "      st.diffs = new Set([...st.diffs].filter((id) => live.has(id)));\n",
+  "new": ""
+ },
+ {
+  "file": "stream.js",
+  "old": "showing ? 'Hide changes' : 'Show changes'",
+  "new": "showing ? 'Show changes' : 'Hide changes'"
+ },
+ {
+  "file": "stream.js",
+  "old": "showing ? h('p', { class: 'muted' }, 'The text that went is struck out.",
+  "new": "true ? h('p', { class: 'muted' }, 'The text that went is struck out."
+ },
+ {
+  "file": "stream.js",
+  "old": "              showing && tags.length\n",
+  "new": "              tags.length\n"
+ },
+ {
+  "file": "stream.js",
+  "old": "drawField(row, field, showing ? changed.before : null);",
+  "new": "drawField(row, field, changed?.before ?? null);"
+ },
+ {
+  "file": "stream.js",
+  "old": "    return n >= 1 && n <= NEW_MOST ? n : null;",
+  "new": "    return n >= 0 && n <= NEW_MOST ? n : null;"
+ },
+ {
+  "file": "stream.js",
+  "old": "    return n >= 1 && n <= NEW_MOST ? n : null;",
+  "new": "    return n >= 1 && n < NEW_MOST ? n : null;"
+ },
+ {
+  "file": "stream.js",
+  "old": "    const n = /^\\d+$/.test(text) ? Number(text) : 0;",
+  "new": "    const n = /^\\d/.test(text) ? Number(text) : 0;"
+ },
+ {
+  "file": "stream.js",
+  "old": "      if (asked === null) return `Choose how many to add, from 1 to ${NEW_MOST}.`;",
+  "new": ""
+ },
+ {
+  "file": "stream.js",
+  "old": "      const stay = inSet.length === 1 ? ' The 1 example in the set stays as it is.'",
+  "new": "      const stay = inSet.length <= 1 ? ' The 1 example in the set stays as it is.'"
+ },
+ {
+  "file": "stream.js",
+  "old": "    if (said.state === 'answered') return said.scope === 'new' ? 'Nothing was added.' : 'Answered. Nothing changed.';",
+  "new": "    if (said.state === 'answered') return 'Answered. Nothing changed.';"
+ },
+ {
+  "file": "stream.js",
+  "old": "      said.left_out ? count(said.left_out,",
+  "new": "      said.left_out > 1 ? count(said.left_out,"
+ },
+ {
+  "file": "stream.js",
+  "old": "            said.scope === 'new' ? 'so a new example may be missing",
+  "new": "            said.scope !== 'new' ? 'so a new example may be missing"
+ },
+ {
+  "file": "stream.js",
+  "old": "      if (countOf(saved.count) !== null) many = String(countOf(saved.count));",
+  "new": "      if (saved.count) many = String(saved.count);"
+ },
+ {
+  "file": "stream.js",
+  "old": "    if (say.scope === 'new') return say.target == null && Number.isInteger(say.count) && countOf(say.count) !== null ? { id, text, scope: 'new', target: null, count: say.count } : null;",
+  "new": "    if (say.scope === 'new') return say.target == null && Number.isInteger(say.count) ? { id, text, scope: 'new', target: null, count: say.count } : null;"
+ },
+ {
+  "file": "stream.js",
+  "old": "    if (!text.trim() || say.count != null) return null;",
+  "new": "    if (say.count != null) return null;"
+ },
+ {
+  "file": "stream.js",
+  "old": "    if (say.scope === 'new') return say.target == null && Number.isInteger(say.count) && countOf(say.count) !== null ? { id, text, scope: 'new', target: null, count: say.count } : null;",
+  "new": "    if (say.scope === 'new') return say.target == null && Number.isInteger(say.count) && countOf(say.count) !== null ? { id, text, scope: 'new', target: null } : null;"
+ },
+ {
+  "file": "stream.js",
+  "old": "scope: st.scope === 'new' ? st.back : st.scope, count: howMany.value,",
+  "new": "scope: st.scope, count: howMany.value,"
+ },
+ {
+  "file": "stream.js",
+  "old": "scope: st.scope === 'new' ? st.back : st.scope, count: howMany.value,",
+  "new": "scope: st.scope === 'new' ? st.back : st.scope,"
+ },
+ {
+  "file": "stream.js",
+  "old": "        event.preventDefault();\n        send();\n      },\n      oninput: () => {\n        keep();\n        update();\n      },\n    });\n    howMany.value = many;",
+  "new": "        event.preventDefault();\n      },\n      oninput: () => {\n        keep();\n        update();\n      },\n    });\n    howMany.value = many;"
+ },
+ {
+  "file": "stream.js",
+  "old": "      oninput: () => {\n        keep();\n        update();\n      },\n    });\n    howMany.value = many;",
+  "new": "      oninput: () => {\n        keep();\n      },\n    });\n    howMany.value = many;"
+ },
+ {
+  "file": "stream.js",
+  "old": "      oninput: () => {\n        keep();\n        update();\n      },\n    });\n    howMany.value = many;",
+  "new": "      oninput: () => {\n        update();\n      },\n    });\n    howMany.value = many;"
+ },
+ {
+  "file": "stream.js",
+  "old": "    howMany.value = many;",
+  "new": "    howMany.value = NEW_FIRST;"
+ },
+ {
+  "file": "stream.js",
+  "old": "'aria-pressed': String(st.scope === 'new'), 'data-fid': 'new:open', onclick: () => setScope('new') }",
+  "new": "'aria-pressed': String(st.scope === 'new'), 'data-fid': 'new:open', onclick: () => setScope('all') }"
+ },
+ {
+  "file": "stream.js",
+  "old": "'aria-pressed': String(st.scope === 'new'), 'data-fid': 'new:open',",
+  "new": "'aria-pressed': 'false', 'data-fid': 'new:open',"
+ },
+ {
+  "file": "stream.js",
+  "old": "    const scopeNow = (row) => (st.scope === 'new' ? 'new' : st.scope === 'one' && row ? 'one' : 'all');",
+  "new": "    const scopeNow = (row) => (st.scope === 'one' && row ? 'one' : 'all');"
+ },
+ {
+  "file": "stream.js",
+  "old": "      if (one.scope !== 'new') return [words];",
+  "new": "      return [words];"
+ },
+ {
+  "file": "stream.js",
+  "old": "words ? `as ${newOnes(one.count)}` : newOnes(one.count))];",
+  "new": "`as ${newOnes(one.count)}`)];"
+ },
+ {
+  "file": "stream.js",
+  "old": "      if (one.scope === 'new') return null;\n      if (one.scope === 'all') return h('span', { class: 'stream-said-where' }, 'on the whole set');",
+  "new": "      if (one.scope !== 'one') return h('span', { class: 'stream-said-where' }, 'on the whole set');"
+ },
+ {
+  "file": "stream.js",
+  "old": "`Enter ${scope === 'new' ? 'generates' : 'sends'}. Shift with Enter starts a new line.`",
+  "new": "`Enter sends. Shift with Enter starts a new line.`"
+ },
+ {
+  "file": "stream.js",
+  "old": "disabled: !connected || !st.view || asked === null, 'data-fid': 'say:send'",
+  "new": "disabled: !connected || !st.view, 'data-fid': 'say:send'"
+ },
+ {
+  "file": "stream.js",
+  "old": "disabled: !connected || !st.view || asked === null, 'data-fid': 'say:send'",
+  "new": "disabled: !st.view || asked === null, 'data-fid': 'say:send'"
+ },
+ {
+  "file": "stream.js",
+  "old": "asked === null ? 'Generate' : `Generate ${count(asked, 'example', 'examples')}`)",
+  "new": "`Generate ${count(asked ?? 0, 'example', 'examples')}`)"
+ },
+ {
+  "file": "stream.js",
+  "old": "one.text ? `Your request for ${newOnes(one.count)}, “${one.text}”.` : `Your request for ${newOnes(one.count)}.`);",
+  "new": "`Your request for ${newOnes(one.count)}.`);"
+ },
+ {
+  "file": "stream.js",
+  "old": "const named = (one) => (one.scope !== 'new' ? `Your instruction “${one.text}”.` : ",
+  "new": "const named = (one) => (one.scope === 'new' ? `Your instruction “${one.text}”.` : "
+ },
+ {
+  "file": "stream.js",
+  "old": "      const reach = scopeWords(scope, rows, row, countOf(howMany.value));",
+  "new": "      const reach = scopeWords(scope, rows, row, 5);"
+ },
+ {
+  "file": "stream.js",
+  "old": "scope === 'new' ? 'Ask the model for' : 'Tell the model what to change in'",
+  "new": "'Tell the model what to change in'"
+ },
+ {
+  "file": "stream.js",
+  "old": "chip('all', 'Whole set', false), chip('new', 'New examples', false)),",
+  "new": "chip('all', 'Whole set', false), chip('new', 'New examples', !row)),"
+ },
+ {
+  "file": "stream.js",
+  "old": "        : scope === 'new'\n          ? 'What should the new examples cover?",
+  "new": "        : scope === 'all'\n          ? 'What should the new examples cover?"
+ },
+ {
+  "file": "stream.js",
+  "old": "      countRow.hidden = scope !== 'new';",
+  "new": "      countRow.hidden = false;"
+ },
+ {
+  "file": "stream.js",
+  "old": "      countRow.hidden = scope !== 'new';",
+  "new": "      countRow.hidden = true;"
+ },
+ {
+  "file": "stream.js",
+  "old": "      howMany.disabled = !connected;\n",
+  "new": ""
+ },
+ {
+  "file": "stream.js",
+  "old": "      if (name === 'new' && st.scope !== 'new') st.back = st.scope;\n      st.scope = name;",
+  "new": "      if (name === 'new') st.back = st.scope;\n      st.scope = name;"
+ },
+ {
+  "file": "stream.js",
+  "old": "      if (name === 'new' && st.scope !== 'new') st.back = st.scope;\n      st.scope = name;",
+  "new": "      st.scope = name;"
+ },
+ {
+  "file": "stream.js",
+  "old": "      if (asking) st.scope = st.back;\n      if (family === st.open) {",
+  "new": "      if (family === st.open) {"
+ },
+ {
+  "file": "stream.js",
+  "old": "        if (asking) {\n          keep();\n          update();\n        }\n        return;",
+  "new": "        return;"
+ },
+ {
+  "file": "stream.js",
+  "old": "      if (!openRow(rowsNow(), family)) return;\n      // Choosing an example",
+  "new": "      if (family === st.open || !openRow(rowsNow(), family)) return;\n      // Choosing an example"
+ },
+ {
+  "file": "stream.js",
+  "old": "        howMany.value = String(say.count);\n        if (st.scope !== 'new') st.back = st.scope;\n      } else",
+  "new": "        if (st.scope !== 'new') st.back = st.scope;\n      } else"
+ },
+ {
+  "file": "stream.js",
+  "old": "      st.scope = say.scope;\n      box.value = say.text;",
+  "new": "      box.value = say.text;"
+ },
+ {
+  "file": "stream.js",
+  "old": "      } else if (say.scope === 'one' && family) open(family);",
+  "new": "      }"
+ },
+ {
+  "file": "stream.js",
+  "old": "      if (!model()?.connected || (scope === 'new' ? asked === null : !text)) return;",
+  "new": "      if (!model()?.connected || !text) return;"
+ },
+ {
+  "file": "stream.js",
+  "old": "{ id: deps.uuid(), text, scope, target: null, count: asked } :",
+  "new": "{ id: deps.uuid(), text, scope, target: null } :"
+ },
+ {
+  "file": "stream.js",
+  "old": "      if (scope === 'new') st.scope = st.back;\n      // The instruction is stored",
+  "new": "      // The instruction is stored"
+ },
+ {
+  "file": "stream.js",
+  "old": "      if (!note && !box.value.trim() && !box.disabled) restore(say);",
+  "new": "      if (!note && !box.value.trim() && !box.disabled) restore(say, rowsNow().find((row) => row.id === say.target)?.family);"
+ },
+ {
+  "file": "stream.js",
+  "old": "        if (st.scope !== 'new') st.back = st.scope;\n      } else if (say.scope === 'one'",
+  "new": "        st.back = st.scope;\n      } else if (say.scope === 'one'"
+ },
+ {
+  "file": "stream.js",
+  "old": "      if (held && held !== one.text.trim()) {",
+  "new": "      if (false) {"
+ },
+ {
+  "file": "stream.js",
+  "old": "        howMany.value = String(say.count);\n        if (st.scope !== 'new') st.back = st.scope;\n",
+  "new": "        howMany.value = String(say.count);\n"
+ },
+ {
+  "file": "stream.js",
+  "old": "st.scope === 'new' && (event.target === box || event.target === howMany)) {",
+  "new": "st.scope === 'new' && event.target === box) {"
+ },
+ {
+  "file": "stream.js",
+  "old": "      if (event.key === 'Escape' && st.scope === 'new' && (event.target === box",
+  "new": "      if (event.key === 'Escape' && (event.target === box"
+ },
+ {
+  "file": "stream.js",
+  "old": "        setScope(st.back);\n        return;",
+  "new": "        return;"
+ },
+ {
+  "file": "stream.js",
+  "old": "    connected ? 'This set has no examples yet. Press",
+  "new": "    !connected ? 'This set has no examples yet. Press"
+ },
+ {
+  "file": "stream.js",
+  "old": "    new: ['Harder than the ones in the set',",
+  "new": "    new: ['Add 5 harder ones',"
+ },
+ {
+  "file": "stream.js",
+  "old": "            one.state === 'landed' && one.added && first(rows)",
+  "new": "            one.added && first(rows)"
+ },
+ {
+  "file": "stream.js",
+  "old": "list.find((row) => row.changed?.by === one.id && row.changed.how === 'added');",
+  "new": "list.find((row) => row.changed?.by === one.id);"
+ },
+ {
+  "file": "stream.js",
+  "old": "list.find((row) => row.changed?.by === one.id && row.changed.how === 'added');",
+  "new": "list.find((row) => row.changed?.how === 'added');"
+ },
+ {
+  "file": "stream.js",
+  "old": "        if (row) open(row.family, { reveal: true });",
+  "new": "        if (row) open(row.family);"
+ },
+ {
+  "file": "stream.js",
+  "old": "one.added === 1 ? 'Open it' : 'Open the first')",
+  "new": "one.added !== 1 ? 'Open it' : 'Open the first')"
+ },
+ {
+  "file": "stream.js",
+  "old": "        if (event.key !== 'Enter' || event.shiftKey || event.isComposing) return;\n        event.preventDefault();\n        send();\n      },\n      oninput: () => {\n        keep();",
+  "new": "        if (event.key !== 'Enter' || event.isComposing) return;\n        event.preventDefault();\n        send();\n      },\n      oninput: () => {\n        keep();"
+ },
+ {
+  "file": "stream.js",
+  "old": "    if (typeof say?.id !== 'string' || !say.id || typeof say.text !== 'string') return null;",
+  "new": "    if (typeof say.text !== 'string') return null;"
+ },
+ {
+  "file": "stream.js",
+  "old": "    if (typeof say?.id !== 'string' || !say.id || typeof say.text !== 'string') return null;",
+  "new": "    if (typeof say?.id !== 'string' || !say.id) return null;"
+ },
+ {
+  "file": "stream.js",
+  "old": "    if (say.scope === 'new') return say.target == null && Number.isInteger(say.count) && countOf(say.count) !== null ? { id, text, scope: 'new', target: null, count: say.count } : null;",
+  "new": "    if (say.scope === 'new') return Number.isInteger(say.count) && countOf(say.count) !== null ? { id, text, scope: 'new', target: null, count: say.count } : null;"
+ },
+ {
+  "file": "stream.js",
+  "old": "    if (!text.trim() || say.count != null) return null;",
+  "new": "    if (!text.trim()) return null;"
+ },
+ {
+  "file": "stream.js",
+  "old": "        if (kept) st.outbox.push({ say: kept, sending: false, down: false, refused:",
+  "new": "        if (!kept) break;\n        st.outbox.push({ say: kept, sending: false, down: false, refused:"
+ },
+ {
+  "file": "stream.js",
+  "old": "      if (held && held !== one.text.trim()) {",
+  "new": "      if (held && held !== one.text.trim() && !Object.values(SUGGEST).flat().includes(held)) {"
+ },
+ {
+  "file": "stream.js",
+  "old": "      if (held && held !== one.text.trim()) {",
+  "new": "      if (held) {"
+ },
+ {
+  "file": "stream.js",
+  "old": "        deps.toast('The box holds other words. Send them or empty the box, then put this back.');\n        return;",
+  "new": "        return;"
+ },
+ {
+  "file": "stream.js",
+  "old": "        deps.toast('The box holds other words. Send them or empty the box, then put this back.');\n        return;",
+  "new": "        deps.toast('The box holds other words. Send them or empty the box, then put this back.');"
+ },
+ {
+  "file": "stream.js",
+  "old": "      restore(one, one.family);",
+  "new": "      restore(one);"
+ },
+ {
+  "file": "stream.js",
+  "old": "      box.value = say.text;\n      box.focus();\n",
+  "new": "      box.value = say.text;\n"
+ },
+ {
+  "file": "stream.js",
+  "old": "        const row = first(rowsNow());",
+  "new": "        const row = first(rows);"
+ },
+ {
+  "file": "stream.js",
+  "old": "st.filter === 'all' ? noneYet(canWrite()) : NONE_SHOWN[st.filter]));",
+  "new": "NONE_SHOWN[st.filter]));"
+ },
+ {
+  "file": "stream.js",
+  "old": "st.filter === 'all' ? noneYet(canWrite()) : NONE_SHOWN[st.filter]));",
+  "new": "st.filter === 'all' ? noneYet(true) : NONE_SHOWN[st.filter]));"
+ },
+ {
+  "file": "stream.js",
+  "old": "h('p', null, noneYet(canWrite()))));",
+  "new": "h('p', null, noneYet(true))));"
+ },
+ {
+  "file": "stream.js",
+  "old": "              (rowsNow().length ? SUGGEST[scope] : []).map(",
+  "new": "              SUGGEST[scope].map("
+ },
+ {
+  "file": "stream.js",
+  "old": "      said.failed\n        ? `${count(said.failed,",
+  "new": "      said.failed && said.scope !== 'new'\n        ? `${count(said.failed,"
+ },
+ {
+  "file": "stream.js",
+  "old": "      if (!st.view) return;\n      const text = box.value.trim();\n      const row = current();",
+  "new": "      const text = box.value.trim();\n      const row = current();"
+ },
+ {
+  "file": "stream.js",
+  "old": "disabled: !connected || !st.view || !box.value.trim(), 'data-fid': 'say:send'",
+  "new": "disabled: !connected || !box.value.trim(), 'data-fid': 'say:send'"
+ },
+ {
+  "file": "stream.js",
+  "old": "disabled: !connected || !st.view || asked === null, 'data-fid': 'say:send'",
+  "new": "disabled: !connected || asked === null, 'data-fid': 'say:send'"
+ },
+ {
+  "file": "stream.js",
+  "old": "    if (say.scope === 'new') return say.target == null && Number.isInteger(say.count) && countOf(say.count) !== null ? { id, text, scope: 'new', target: null, count: say.count } : null;",
+  "new": "    if (say.scope === 'new') return say.target == null && countOf(say.count) !== null ? { id, text, scope: 'new', target: null, count: say.count } : null;"
+ },
+ {
+  "file": "stream.js",
+  "old": "    if (say.scope === 'one') return typeof say.target === 'string' && say.target ? { id, text, scope: 'one', target: say.target } : null;",
+  "new": "    if (say.scope === 'one') return { id, text, scope: 'one', target: say.target };"
+ },
+ {
+  "file": "stream.js",
+  "old": "    if (say.scope === 'all') return say.target == null ? { id, text, scope: 'all', target: null } : null;",
+  "new": "    if (say.scope === 'all') return { id, text, scope: 'all', target: null };"
+ },
+ {
+  "file": "stream.js",
+  "old": "    if (say.scope === 'all') return say.target == null ? { id, text, scope: 'all', target: null } : null;",
+  "new": "    if (say.scope !== 'one') return say.target == null ? { id, text, scope: 'all', target: null } : null;"
+ },
+ {
+  "file": "stream.js",
+  "old": "    const text = typeof value === 'string' ? value.trim() : Number.isInteger(value) ? String(value) : '';",
+  "new": "    const text = String(value ?? '').trim();"
+ },
+ {
+  "file": "stream.js",
+  "old": "    const text = typeof value === 'string' ? value.trim() : Number.isInteger(value) ? String(value) : '';",
+  "new": "    const text = typeof value === 'string' ? value.trim() : '';"
+ },
+ {
+  "file": "stream.js",
+  "old": "      // Esc in the box or in the count gives up the request for new examples. What was typed stays. It comes\n      // before the list over the strip, so the focus stays in the box and the next Esc closes the list.\n      if (event.key === 'Escape' && st.scope === 'new' && (event.target === box || event.target === howMany)) {\n        event.preventDefault();\n        setScope(st.back);\n        return;\n      }\n      // Esc closes the list that is open over the strip.\n      if (event.key === 'Escape' && st.more) {\n        event.preventDefault();\n        toggleMore(st.more);\n        return;\n      }\n",
+  "new": "      // Esc closes the list that is open over the strip.\n      if (event.key === 'Escape' && st.more) {\n        event.preventDefault();\n        toggleMore(st.more);\n        return;\n      }\n      if (event.key === 'Escape' && st.scope === 'new' && (event.target === box || event.target === howMany)) {\n        event.preventDefault();\n        setScope(st.back);\n        return;\n      }\n"
+ },
+ {
+  "file": "stream.js",
+  "old": "    if (typeof say?.id !== 'string' || !say.id || typeof say.text !== 'string') return null;",
+  "new": "    if (typeof say?.id !== 'string' || typeof say.text !== 'string') return null;"
+ },
+ {
+  "file": "stream.js",
+  "old": "    if (!text.trim() || say.count != null) return null;",
+  "new": "    if (text === '' || say.count != null) return null;"
+ },
+ {
+  "file": "stream.js",
+  "old": "    if (!text.trim() || say.count != null) return null;",
+  "new": "    if (!text.trim() || say.count !== undefined) return null;"
+ },
+ {
+  "file": "stream.js",
+  "old": "    if (say.scope === 'one') return typeof say.target === 'string' && say.target ? { id, text, scope: 'one', target: say.target } : null;",
+  "new": "    if (say.scope === 'one') return typeof say.target === 'string' ? { id, text, scope: 'one', target: say.target } : null;"
+ },
+ {
+  "file": "stream.js",
+  "old": "    const allRead = () => Boolean(st.view && model());",
+  "new": "    const allRead = () => Boolean(model());"
+ },
+ {
+  "file": "stream.js",
+  "old": "    const allRead = () => Boolean(st.view && model());",
+  "new": "    const allRead = () => true;"
+ },
+ {
+  "file": "stream.js",
+  "old": "disabled: !allRead(), 'data-fid': `outbox:again:${say.id}`",
+  "new": "'data-fid': `outbox:again:${say.id}`"
+ },
+ {
+  "file": "stream.js",
+  "old": "disabled: !allRead(), 'data-fid': `outbox:drop:${say.id}`",
+  "new": "'data-fid': `outbox:drop:${say.id}`"
+ },
+ {
+  "file": "stream.js",
+  "old": "      restore(one, one.family);",
+  "new": "      restore(one, rowsNow().find((row) => row.id === one.target)?.family);"
+ },
+ {
+  "file": "stream.js",
+  "old": "      if (held && held !== one.text.trim()) {",
+  "new": "      if (held && held !== one.text.trim() && !SUGGEST[scopeNow(current())].includes(held)) {"
+ },
+ {
+  "file": "stream.js",
+  "old": "      if (saved.scope === 'all') st.scope = 'all';",
+  "new": "      st.scope = 'all';"
+ },
+ {
+  "file": "stream.js",
+  "old": "      if (typeof saved.open === 'string') st.open = saved.open;",
+  "new": "      if (false) st.open = saved.open;"
+ },
+ {
+  "file": "stream.js",
+  "old": "disabled: !connected || !st.view || !box.value.trim(), 'data-fid': 'say:send'",
+  "new": "disabled: !connected || !st.view || !box.value.trim() || scope === 'one', 'data-fid': 'say:send'"
+ },
+ {
+  "old": "    STUDIO ? rememberedBlock() : null,",
+  "new": "    rememberedBlock(),"
+ },
+ {
+  "old": "  if (source.startsWith('pref:')) return 'Remembered from your instruction';",
+  "new": "  if (source.startsWith('prefs:')) return 'Remembered from your instruction';"
+ },
+ {
+  "old": "    pref.told\n      ? null",
+  "new": "    !pref.told\n      ? null"
+ },
+ {
+  "old": "points.length > ORIGIN_CHARS ?",
+  "new": "points.length < ORIGIN_CHARS ?"
+ },
+ {
+  "old": "const ORIGIN_CHARS = 240;",
+  "new": "const ORIGIN_CHARS = 2400;"
+ },
+ {
+  "old": "  const points = [...text.trim()];",
+  "new": "  const points = [...text];"
+ },
+ {
+  "old": "    state.studio.forgetting = id;\n    render();\n    focusFid(`remember:yes:${id}`);",
+  "new": "    state.studio.forgetting = id;\n    render();\n    focusFid(`remember:no:${id}`);"
+ },
+ {
+  "old": "    state.studio.forgetting = id;\n    render();",
+  "new": "    state.studio.forgetting = id;"
+ },
+ {
+  "old": "    state.studio.forgetting = null;\n    render();\n    focusFid(`remember:${id}`);",
+  "new": "    render();\n    focusFid(`remember:${id}`);"
+ },
+ {
+  "old": "    render();\n    focusFid(`remember:${id}`);",
+  "new": "    render();"
+ },
+ {
+  "old": "      // A refusal often means this page is behind, for example when the set was replaced in another window.\n      if (error instanceof StudioKit.Sorry) await studioVisit.view().catch(() => {});",
+  "new": "      // A refusal often means this page is behind, for example when the set was replaced in another window."
+ },
+ {
+  "old": "    toast('Removed the line.');\n",
+  "new": ""
+ },
+ {
+  "old": "  if (focusMark() !== null) return;\n  const left = state.studio.view?.prefs ?? [];",
+  "new": "  const left = state.studio.view?.prefs ?? [];"
+ },
+ {
+  "old": "  focusFid(next ? `remember:${next.id}` : 'tab:policy');",
+  "new": "  focusFid(next ? `remember:${next.id}` : 'tab:review');"
+ },
+ {
+  "old": "  focusFid(next ? `remember:${next.id}` : 'tab:policy');",
+  "new": "  focusFid('tab:policy');"
+ },
+ {
+  "old": "  await studioRun('prefs', 'Removing…', async () => {",
+  "new": "  await studioRun('waiting', 'Removing…', async () => {"
+ },
+ {
+  "old": "      await studioVisit.forget(id);\n",
+  "new": ""
+ },
+ {
+  "old": "disabled: Boolean(doing), 'data-fid': `remember:yes:${id}`",
+  "new": "disabled: false, 'data-fid': `remember:yes:${id}`"
+ },
+ {
+  "old": "disabled: Boolean(doing), 'data-fid': `remember:no:${id}`",
+  "new": "disabled: false, 'data-fid': `remember:no:${id}`"
+ },
+ {
+  "old": "disabled: Boolean(doing), 'data-fid': `remember:${id}`",
+  "new": "disabled: false, 'data-fid': `remember:${id}`"
+ },
+ {
+  "old": "doing?.area === 'prefs' ? 'Removing…' : 'Remove the line'",
+  "new": "doing?.area !== 'prefs' ? 'Removing…' : 'Remove the line'"
+ },
+ {
+  "old": "    forgetting === id\n      ? h(",
+  "new": "    forgetting !== id\n      ? h("
+ },
+ {
+  "old": "onclick: () => forgetRemembered(id) },",
+  "new": "onclick: cancel },"
+ },
+ {
+  "old": "    said.prefs ? h('p', { class: 'error', role: 'alert' }, said.prefs) : null,",
+  "new": "    null,"
+ },
+ {
+  "old": "    said.prefs ? h('p', { class: 'error', role: 'alert' }, said.prefs) : null,",
+  "new": "    said.prefs ? h('p', { class: 'error' }, said.prefs) : null,"
+ },
+ {
+  "old": "    prefs.length ? h('ul', { class: 'rules' }, prefs.map(rememberedItem)) : null,",
+  "new": "    h('ul', { class: 'rules' }, prefs.map(rememberedItem)),"
+ },
+ {
+  "old": "    `The model remembers (${prefs.length})`,",
+  "new": "    `The model remembers (${prefs.length + 1})`,"
+ },
+ {
+  "old": "      prefs.length\n        ? 'Lasting wishes the model took",
+  "new": "      !prefs.length\n        ? 'Lasting wishes the model took"
+ },
+ {
+  "old": "    words ? h('p', { class: 'muted' }, 'From your instruction ',",
+  "new": "    !words ? h('p', { class: 'muted' }, 'From your instruction ',"
+ },
+ {
+  "old": "    h('p', { class: 'rule-say' }, pref.say),\n    words ?",
+  "new": "    h('p', { class: 'rule-say' }, pref.text),\n    words ?"
+ },
+ {
+  "file": "studio-kit.js",
+  "old": "        clearTimeout(timer);\n        await poll();",
+  "new": "        clearTimeout(timer);"
+ },
+ {
+  "file": "studio-kit.js",
+  "old": "        await here(() => request('POST', `${at}/prefs/${encodeURIComponent(id)}/forget`, {}));",
+  "new": "        here(() => request('POST', `${at}/prefs/${encodeURIComponent(id)}/forget`, {}));"
+ },
+ {
+  "file": "studio-kit.js",
+  "old": "request('POST', `${at}/prefs/${encodeURIComponent(id)}/forget`, {})",
+  "new": "request('POST', `${at}/prefs/${encodeURIComponent(id)}/forgot`, {})"
+ },
+ {
+  "file": "studio-kit.js",
+  "old": "request('POST', `${at}/prefs/${encodeURIComponent(id)}/forget`, {})",
+  "new": "request('POST', `${at}/prefs/x/forget`, {})"
+ },
+ {
+  "old": "points.length > ORIGIN_CHARS ?",
+  "new": "points.length >= ORIGIN_CHARS ?"
+ },
+ {
+  "old": "  const points = [...text.trim()];",
+  "new": "  const points = text.trim().split('');"
+ },
+ {
+  "old": "  const next = left[Math.min(at, left.length - 1)];",
+  "new": "  const next = left[0];"
+ },
+ {
+  "old": "  const next = left[Math.min(at, left.length - 1)];",
+  "new": "  const next = left[at];"
+ },
+ {
+  "old": "  if (!prefs.some((pref) => pref.id === state.studio.forgetting)) state.studio.forgetting = null;\n",
+  "new": ""
+ },
+ {
+  "old": "block('The model remembers', h('p', { class: 'loading', role: 'status' }, 'Loading what the model remembers…'))",
+  "new": "block('The model remembers (0)', h('p', { class: 'loading', role: 'status' }, 'Loading what the model remembers…'))"
+ },
+ {
+  "old": "h('p', { class: 'loading', role: 'status' }, 'Loading what the model remembers…')",
+  "new": "h('p', { class: 'muted' }, 'Nothing yet.')"
+ },
+ {
+  "old": "  const prefs = view.prefs ?? [];",
+  "new": "  const prefs = view.prefs;"
+ },
+ {
+  "file": "studio-kit.js",
+  "old": "        clearTimeout(timer);\n        await poll();",
+  "new": "        clearTimeout(timer);\n        poll();"
+ },
+ {
+  "file": "studio-kit.js",
+  "old": "        clearTimeout(timer);\n        await poll();",
+  "new": "        clearTimeout(timer);\n        await read();"
+ },
+ {
+  "file": "studio-kit.js",
+  "old": "        clearTimeout(timer);\n        await poll();",
+  "new": "        await poll();"
+ }
+]

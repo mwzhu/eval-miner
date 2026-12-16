@@ -1,0 +1,926 @@
+{
+ "GET /api/state": {
+  "run": "findings-demo",
+  "spec_name": "infra-review",
+  "reviewer": "dana",
+  "seq": 10,
+  "version": 5,
+  "health": {
+   "trust": 0.87,
+   "target": 0.9,
+   "ready": false,
+   "cases_in": 16,
+   "claims_in": 17,
+   "judged": 1,
+   "spot": {
+    "n": 9,
+    "yes": 8
+   },
+   "missed": {
+    "n": 6,
+    "yes": 1
+   },
+   "rules": 3,
+   "rule_budget": 12,
+   "special_cases": 4,
+   "contested": 0,
+   "waiting": 1,
+   "requests": 2
+  },
+  "facets": {
+   "case": [
+    {
+     "name": "status",
+     "label": "status",
+     "values": [
+      "admitted",
+      "control",
+      "rejected"
+     ],
+     "editable": false
+    },
+    {
+     "name": "claims_on_case",
+     "label": "claims on case",
+     "values": [
+      "0",
+      "1",
+      "2"
+     ],
+     "editable": false
+    }
+   ],
+   "claim": [
+    {
+     "name": "severity",
+     "label": "severity",
+     "values": [
+      "critical",
+      "high",
+      "medium",
+      "low"
+     ],
+     "editable": true
+    },
+    {
+     "name": "category",
+     "label": "category",
+     "values": [
+      "correctness",
+      "security_safety",
+      "maintainability"
+     ],
+     "editable": true
+    },
+    {
+     "name": "raised_by",
+     "label": "raised by",
+     "values": [
+      "person",
+      "agent"
+     ],
+     "editable": false
+    },
+    {
+     "name": "person_replied",
+     "label": "a person replied",
+     "values": [
+      "yes",
+      "no"
+     ],
+     "editable": false
+    },
+    {
+     "name": "file_type",
+     "label": "file type",
+     "values": [
+      "tf",
+      "yaml",
+      "sh",
+      "py"
+     ],
+     "editable": false
+    },
+    {
+     "name": "top_dir",
+     "label": "top directory",
+     "values": [
+      "network",
+      "storage",
+      "db",
+      "k8s",
+      "ci",
+      "iam",
+      "monitor",
+      "app",
+      "dns",
+      "queue"
+     ],
+     "editable": false
+    }
+   ],
+   "draft": [
+    {
+     "name": "raised_by",
+     "label": "raised by",
+     "values": [
+      "person",
+      "agent"
+     ],
+     "editable": false
+    },
+    {
+     "name": "file_type",
+     "label": "file type",
+     "values": [
+      "tf",
+      "yaml",
+      "sh",
+      "py"
+     ],
+     "editable": false
+    },
+    {
+     "name": "miner_reason",
+     "label": "miner reason",
+     "values": [
+      "no later change could have fixed it",
+      "other"
+     ],
+     "editable": false
+    }
+   ]
+  },
+  "funnel": {
+   "episodes": 46,
+   "admitted": 16,
+   "control": 3,
+   "rejected: verify: no claim supported": 1,
+   "skipped: all drafts dropped": 9,
+   "skipped: control candidate not selected": 17
+  },
+  "problems": [
+   "2 episodes could not be rebuilt offline. Their thread text is missing from the cache."
+  ],
+  "rebase": null,
+  "model": null
+ },
+ "GET /api/batch": {
+  "seq": 10,
+  "version": 5,
+  "cards": [
+   {
+    "key": "case:acme--infra--1001--e1s0",
+    "lane": "spot",
+    "why": "A random check of the set.",
+    "title": "acme/infra change 1001",
+    "url": "https://example.test/change/1001",
+    "input": "Review change 1001 at revision e1s0.\nRevision time: 2026-03-02T09:00:00+00:00\n\nFiles in this change: network/main.tf, README.md\n\n--- network/main.tf\n+ first version of network/main.tf\n+ module \"service\" { source = \"git::ssh://git.example.test/platform/terraform-modules.git//modules/service?ref=service-1.4.1\" }\n--- README.md\n+ wording\n",
+    "parts": [
+     {
+      "key": "case:acme--infra--1001--e1s0",
+      "kind": "case",
+      "outcome": {
+       "decision": "in",
+       "edits": {},
+       "by": "mined",
+       "waiting": false
+      },
+      "mined": {
+       "decision": "in",
+       "why": ""
+      },
+      "judged": null,
+      "view": {
+       "heading": "acme/infra change 1001",
+       "texts": {},
+       "links": [
+        "https://example.test/change/1001"
+       ],
+       "thread": [],
+       "input": "Review change 1001 at revision e1s0.\nRevision time: 2026-03-02T09:00:00+00:00\n\nFiles in this change: network/main.tf, README.md\n\n--- network/main.tf\n+ first version of network/main.tf\n+ module \"service\" { source = \"git::ssh://git.example.test/platform/terraform-modules.git//modules/service?ref=service-1.4.1\" }\n--- README.md\n+ wording\n"
+      },
+      "fields": {},
+      "editable": {},
+      "chips": [
+       {
+        "term": {
+         "facet": "status",
+         "values": [
+          "admitted"
+         ]
+        },
+        "say": "status is admitted"
+       },
+       {
+        "term": {
+         "facet": "claims_on_case",
+         "values": [
+          "2"
+         ]
+        },
+        "say": "claims on case is 2"
+       }
+      ],
+      "can_include": true,
+      "ships": true
+     },
+     {
+      "key": "claim:acme--infra--1001/f-18d6e1cac2a8",
+      "kind": "claim",
+      "outcome": {
+       "decision": "in",
+       "edits": {},
+       "by": "mined",
+       "waiting": false
+      },
+      "mined": {
+       "decision": "in",
+       "why": ""
+      },
+      "judged": null,
+      "view": {
+       "heading": "SSH open to the internet",
+       "texts": {
+        "statement": "SSH open to the internet\nTrigger: any host launched into this subnet.\nImpact: attackers can reach SSH on every host.\nFeasible correction: restrict the ingress rule to the bastion range.",
+        "quote": "security group opens port 22 to the whole internet, so every host"
+       },
+       "links": [
+        "https://example.test/change/1001#thread-0"
+       ],
+       "thread": [
+        {
+         "actor": "pat",
+         "actor_kind": "person",
+         "at": "2026-03-01T10:10:00Z",
+         "body": "This security group opens port 22 to the whole internet, so every host in the subnet accepts SSH from anywhere.",
+         "url": "https://example.test/change/1001#thread-0",
+         "unit": "network/main.tf",
+         "anchor": "L10",
+         "hunk": "@@ -10,6 +10,9 @@ resource \"example\" \"main\" {\n   name = \"network/main.tf\"\n+  # first version of network/main.tf\n+  enabled = true\n }"
+        },
+        {
+         "actor": "olivia",
+         "actor_kind": "person",
+         "at": "2026-03-01T10:35:00Z",
+         "body": "Good catch. Fixed in the next push.",
+         "url": "https://example.test/change/1001#thread-0",
+         "unit": "network/main.tf",
+         "anchor": null,
+         "hunk": null
+        },
+        {
+         "actor": "merge-queue",
+         "actor_kind": "system",
+         "at": "2026-03-01T11:20:00Z",
+         "body": "Thread marked as resolved.",
+         "url": null,
+         "unit": "network/main.tf",
+         "anchor": null,
+         "hunk": null
+        }
+       ],
+       "input": null
+      },
+      "fields": {
+       "severity": "critical",
+       "category": "security_safety"
+      },
+      "editable": {
+       "severity": [
+        "critical",
+        "high",
+        "medium",
+        "low"
+       ],
+       "category": [
+        "correctness",
+        "security_safety",
+        "maintainability"
+       ]
+      },
+      "chips": [
+       {
+        "term": {
+         "facet": "severity",
+         "values": [
+          "critical"
+         ]
+        },
+        "say": "severity is critical"
+       },
+       {
+        "term": {
+         "facet": "category",
+         "values": [
+          "security_safety"
+         ]
+        },
+        "say": "category is security_safety"
+       },
+       {
+        "term": {
+         "facet": "raised_by",
+         "values": [
+          "person"
+         ]
+        },
+        "say": "raised by is person"
+       },
+       {
+        "term": {
+         "facet": "person_replied",
+         "values": [
+          "yes"
+         ]
+        },
+        "say": "a person replied is yes"
+       },
+       {
+        "term": {
+         "facet": "file_type",
+         "values": [
+          "tf"
+         ]
+        },
+        "say": "file type is tf"
+       },
+       {
+        "term": {
+         "facet": "top_dir",
+         "values": [
+          "network"
+         ]
+        },
+        "say": "top directory is network"
+       }
+      ],
+      "can_include": true,
+      "ships": true
+     },
+     {
+      "key": "claim:acme--infra--1001/f-253d950f11eb",
+      "kind": "claim",
+      "outcome": {
+       "decision": "in",
+       "edits": {},
+       "by": "mined",
+       "waiting": false
+      },
+      "mined": {
+       "decision": "in",
+       "why": ""
+      },
+      "judged": null,
+      "view": {
+       "heading": "Single-zone NAT gateway",
+       "texts": {
+        "statement": "Single-zone NAT gateway\nTrigger: the zone hosting the gateway fails.\nImpact: all private subnets lose outbound access.\nFeasible correction: add one gateway per zone.",
+        "quote": "NAT gateway sits in one zone only, so a single zone outage"
+       },
+       "links": [
+        "https://example.test/change/1001#thread-1"
+       ],
+       "thread": [
+        {
+         "actor": "reviewbot",
+         "actor_kind": "agent",
+         "at": "2026-03-01T10:11:00Z",
+         "body": "The NAT gateway sits in one zone only, so a single zone outage cuts outbound traffic for all private subnets.",
+         "url": "https://example.test/change/1001#thread-1",
+         "unit": "network/main.tf",
+         "anchor": "L11",
+         "hunk": "@@ -10,6 +10,9 @@ resource \"example\" \"main\" {\n   name = \"network/main.tf\"\n+  # first version of network/main.tf\n+  enabled = true\n }"
+        }
+       ],
+       "input": null
+      },
+      "fields": {
+       "severity": "high",
+       "category": "correctness"
+      },
+      "editable": {
+       "severity": [
+        "critical",
+        "high",
+        "medium",
+        "low"
+       ],
+       "category": [
+        "correctness",
+        "security_safety",
+        "maintainability"
+       ]
+      },
+      "chips": [
+       {
+        "term": {
+         "facet": "severity",
+         "values": [
+          "high"
+         ]
+        },
+        "say": "severity is high"
+       },
+       {
+        "term": {
+         "facet": "category",
+         "values": [
+          "correctness"
+         ]
+        },
+        "say": "category is correctness"
+       },
+       {
+        "term": {
+         "facet": "raised_by",
+         "values": [
+          "agent"
+         ]
+        },
+        "say": "raised by is agent"
+       },
+       {
+        "term": {
+         "facet": "person_replied",
+         "values": [
+          "no"
+         ]
+        },
+        "say": "a person replied is no"
+       },
+       {
+        "term": {
+         "facet": "file_type",
+         "values": [
+          "tf"
+         ]
+        },
+        "say": "file type is tf"
+       },
+       {
+        "term": {
+         "facet": "top_dir",
+         "values": [
+          "network"
+         ]
+        },
+        "say": "top directory is network"
+       }
+      ],
+      "can_include": true,
+      "ships": true
+     },
+     {
+      "key": "draft:acme--infra--1001/t-1-20",
+      "kind": "draft",
+      "outcome": {
+       "decision": "out",
+       "edits": {},
+       "by": "mined",
+       "waiting": false
+      },
+      "mined": {
+       "decision": "out",
+       "why": "naming preference; claims no defect"
+      },
+      "judged": null,
+      "view": {
+       "heading": "Comment on network/main.tf",
+       "texts": {
+        "comment": "Could we rename this variable to match the other modules? It reads oddly next to them."
+       },
+       "links": [
+        "https://example.test/change/1001#thread-20"
+       ],
+       "thread": [
+        {
+         "actor": "pat",
+         "actor_kind": "person",
+         "at": "2026-03-01T10:30:00Z",
+         "body": "Could we rename this variable to match the other modules? It reads oddly next to them.",
+         "url": "https://example.test/change/1001#thread-20",
+         "unit": "network/main.tf",
+         "anchor": "L30",
+         "hunk": "@@ -10,6 +10,9 @@ resource \"example\" \"main\" {\n   name = \"network/main.tf\"\n+  # first version of network/main.tf\n+  enabled = true\n }"
+        }
+       ],
+       "input": null
+      },
+      "fields": {},
+      "editable": {},
+      "chips": [
+       {
+        "term": {
+         "facet": "raised_by",
+         "values": [
+          "person"
+         ]
+        },
+        "say": "raised by is person"
+       },
+       {
+        "term": {
+         "facet": "file_type",
+         "values": [
+          "tf"
+         ]
+        },
+        "say": "file type is tf"
+       },
+       {
+        "term": {
+         "facet": "miner_reason",
+         "values": [
+          "other"
+         ]
+        },
+        "say": "miner reason is other"
+       }
+      ],
+      "can_include": false,
+      "ships": false
+     }
+    ]
+   }
+  ],
+  "health": {
+   "trust": 0.87,
+   "target": 0.9,
+   "ready": false,
+   "cases_in": 16,
+   "claims_in": 17,
+   "judged": 1,
+   "spot": {
+    "n": 9,
+    "yes": 8
+   },
+   "missed": {
+    "n": 6,
+    "yes": 1
+   },
+   "rules": 3,
+   "rule_budget": 12,
+   "special_cases": 4,
+   "contested": 0,
+   "waiting": 1,
+   "requests": 2
+  }
+ },
+ "GET /api/policy": {
+  "rules": [
+   {
+    "rule": {
+     "id": "r-611172b9bb",
+     "kind": "claim",
+     "when": [
+      {
+       "facet": "severity",
+       "values": [
+        "low"
+       ]
+      }
+     ],
+     "effect": "out",
+     "edits": {},
+     "because": "too minor to test a reviewer on"
+    },
+    "say": "Leave out every finding where severity is low",
+    "decides": 2,
+    "confirms": 1,
+    "exceptions": [],
+    "contested": false,
+    "added_seq": 1,
+    "added_by": "dana"
+   },
+   {
+    "rule": {
+     "id": "r-32438706bb",
+     "kind": "claim",
+     "when": [
+      {
+       "facet": "top_dir",
+       "values": [
+        "k8s"
+       ]
+      }
+     ],
+     "effect": "edit",
+     "edits": {
+      "severity": "high"
+     },
+     "because": "cluster problems page the on-call"
+    },
+    "say": "Set severity to high on every finding where top directory is k8s",
+    "decides": 2,
+    "confirms": 0,
+    "exceptions": [],
+    "contested": false,
+    "added_seq": 4,
+    "added_by": "dana"
+   },
+   {
+    "rule": {
+     "id": "r-2601bc848f",
+     "kind": "claim",
+     "when": [
+      {
+       "facet": "file_type",
+       "values": [
+        "py"
+       ]
+      },
+      {
+       "facet": "person_replied",
+       "values": [
+        "no"
+       ]
+      }
+     ],
+     "effect": "out",
+     "edits": {},
+     "because": "settings remarks nobody acted on"
+    },
+    "say": "Leave out every finding where file type is py and a person replied is no",
+    "decides": 1,
+    "confirms": 1,
+    "exceptions": [],
+    "contested": false,
+    "added_seq": 7,
+    "added_by": "dana"
+   }
+  ],
+  "one_offs": [
+   {
+    "reason": "duplicate of a finding on another change",
+    "rows": [
+     {
+      "key": "claim:acme--infra--1019/f-5184c24d95fc",
+      "kind": "claim",
+      "heading": "Backup bucket has no versioning",
+      "outcome": {
+       "decision": "out",
+       "edits": {},
+       "by": "judgement",
+       "waiting": false
+      },
+      "facets": {
+       "severity": "high",
+       "category": "correctness",
+       "raised_by": "person",
+       "person_replied": "yes",
+       "file_type": "tf",
+       "top_dir": "storage"
+      },
+      "card": "case:acme--infra--1019--e19s0",
+      "ships": false
+     },
+     {
+      "key": "claim:acme--infra--1015/f-1a3829f0d6cf",
+      "kind": "claim",
+      "heading": "Alert latches on a cumulative counter",
+      "outcome": {
+       "decision": "out",
+       "edits": {},
+       "by": "judgement",
+       "waiting": false
+      },
+      "facets": {
+       "severity": "medium",
+       "category": "correctness",
+       "raised_by": "person",
+       "person_replied": "yes",
+       "file_type": "tf",
+       "top_dir": "monitor"
+      },
+      "card": "case:acme--infra--1015--e15s0",
+      "ships": false
+     }
+    ]
+   },
+   {
+    "reason": "cannot be reproduced from the diff alone",
+    "rows": [
+     {
+      "key": "claim:acme--infra--1012/f-b0c7935490dc",
+      "kind": "claim",
+      "heading": "Build agent role scoped too wide",
+      "outcome": {
+       "decision": "out",
+       "edits": {},
+       "by": "judgement",
+       "waiting": false
+      },
+      "facets": {
+       "severity": "high",
+       "category": "security_safety",
+       "raised_by": "person",
+       "person_replied": "yes",
+       "file_type": "tf",
+       "top_dir": "iam"
+      },
+      "card": "case:acme--infra--1012--e12s0",
+      "ships": false
+     }
+    ]
+   },
+   {
+    "reason": "a real outage risk, and the probe was never fixed",
+    "rows": [
+     {
+      "key": "draft:acme--infra--1004/t-4-6",
+      "kind": "draft",
+      "heading": "Comment on k8s/deploy.yaml",
+      "outcome": {
+       "decision": "in",
+       "edits": {},
+       "by": "judgement",
+       "waiting": true
+      },
+      "facets": {
+       "raised_by": "person",
+       "file_type": "yaml",
+       "miner_reason": "no later change could have fixed it"
+      },
+      "card": "case:acme--infra--1004--e4s0",
+      "ships": false
+     }
+    ]
+   }
+  ],
+  "tidy": [
+   {
+    "id": "p-707d92fb4d506645c4df",
+    "say": "Leave out every finding where top directory is monitor",
+    "change": {
+     "id": "change-707d92fb4d506645c4df",
+     "base": 10,
+     "judgements": [],
+     "add_rules": [
+      {
+       "id": "r-b73935053e",
+       "kind": "claim",
+       "when": [
+        {
+         "facet": "top_dir",
+         "values": [
+          "monitor"
+         ]
+        }
+       ],
+       "effect": "out",
+       "edits": {},
+       "because": "duplicate of a finding on another change"
+      }
+     ],
+     "retire_rules": [],
+     "requests": [],
+     "rebase": null,
+     "export": false
+    },
+    "flips": 4,
+    "cases_emptied": 2,
+    "kept_emptied": 0,
+    "cases_returned": 0,
+    "confirms": 1,
+    "exceptions": [],
+    "sample": [
+     {
+      "key": "case:acme--infra--1015--e15s0",
+      "kind": "case",
+      "heading": "acme/infra change 1015",
+      "outcome": {
+       "decision": "in",
+       "edits": {},
+       "by": "mined",
+       "waiting": false
+      },
+      "facets": {
+       "status": "admitted",
+       "claims_on_case": "2"
+      },
+      "card": "case:acme--infra--1015--e15s0",
+      "ships": true
+     },
+     {
+      "key": "case:acme--infra--1019--e19s0",
+      "kind": "case",
+      "heading": "acme/infra change 1019",
+      "outcome": {
+       "decision": "in",
+       "edits": {},
+       "by": "mined",
+       "waiting": false
+      },
+      "facets": {
+       "status": "admitted",
+       "claims_on_case": "2"
+      },
+      "card": "case:acme--infra--1019--e19s0",
+      "ships": true
+     },
+     {
+      "key": "claim:acme--infra--1015/f-d90f09cc2c5f",
+      "kind": "claim",
+      "heading": "Monitor evaluates no series",
+      "outcome": {
+       "decision": "in",
+       "edits": {},
+       "by": "mined",
+       "waiting": false
+      },
+      "facets": {
+       "severity": "medium",
+       "category": "correctness",
+       "raised_by": "agent",
+       "person_replied": "yes",
+       "file_type": "tf",
+       "top_dir": "monitor"
+      },
+      "card": "case:acme--infra--1015--e15s0",
+      "ships": true
+     },
+     {
+      "key": "claim:acme--infra--1019/f-440ed0ac0601",
+      "kind": "claim",
+      "heading": "Alert latches on a cumulative counter",
+      "outcome": {
+       "decision": "in",
+       "edits": {},
+       "by": "mined",
+       "waiting": false
+      },
+      "facets": {
+       "severity": "medium",
+       "category": "correctness",
+       "raised_by": "agent",
+       "person_replied": "no",
+       "file_type": "tf",
+       "top_dir": "monitor"
+      },
+      "card": "case:acme--infra--1019--e19s0",
+      "ships": true
+     }
+    ],
+    "revises": []
+   }
+  ],
+  "contests": [],
+  "waiting": [
+   {
+    "key": "draft:acme--infra--1004/t-4-6",
+    "kind": "draft",
+    "heading": "Comment on k8s/deploy.yaml",
+    "outcome": {
+     "decision": "in",
+     "edits": {},
+     "by": "judgement",
+     "waiting": true
+    },
+    "facets": {
+     "raised_by": "person",
+     "file_type": "yaml",
+     "miner_reason": "no later change could have fixed it"
+    },
+    "card": "case:acme--infra--1004--e4s0",
+    "ships": false
+   }
+  ],
+  "requests": [
+   {
+    "id": "q-1",
+    "kind": "note",
+    "actor": null,
+    "actor_kind": null,
+    "text": "Please also mine the review comments on the pipeline repository.",
+    "about": null
+   },
+   {
+    "id": "q-2",
+    "kind": "actor",
+    "actor": "lintbot",
+    "actor_kind": "system",
+    "text": "",
+    "about": null
+   }
+  ]
+ },
+ "GET /api/handoff": {
+  "spec_next": "runs/demo/workbench/handoff/spec.next.yaml",
+  "rulings": [
+   {
+    "item": "draft:acme--infra--1004/t-4-6",
+    "heading": "Comment on k8s/deploy.yaml",
+    "mined_why": "no later change could have fixed it",
+    "text": "a real outage risk, and the probe was never fixed"
+   }
+  ],
+  "actors": {
+   "lintbot": "system"
+  },
+  "notes": [
+   "Please also mine the review comments on the pipeline repository."
+  ],
+  "command": "evalminer run --spec runs/demo/workbench/handoff/spec.next.yaml --out runs/demo-2"
+ }
+}

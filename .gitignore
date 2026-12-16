@@ -1,0 +1,11 @@
+# Mined output holds private review text and diffs. It never goes in git.
+runs/
+.cache/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+# Working notes and local tool settings. They can hold private paths and text.
+.audit/
+.claude/

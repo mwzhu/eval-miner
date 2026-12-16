@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light dark">
+<title>Eval workbench</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/app.css">
+<link rel="stylesheet" href="/static/studio.css">
+<script src="/static/studio-kit.js" defer></script>
+<script src="/static/stream.js" defer></script>
+<script src="/static/app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header id="top" class="top"></header>
+<div id="banner" class="banner" hidden></div>
+<main id="main" class="main" tabindex="-1">
+  <p class="loading" role="status">Opening the workbench…</p>
+</main>
+<dialog id="drawer" class="drawer" aria-label="Item"></dialog>
+<dialog id="panel" class="panel" aria-labelledby="panel-title"></dialog>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<noscript><p class="noscript">The workbench needs JavaScript. It runs only on this machine and loads nothing from the network.</p></noscript>
+</body>
+</html>

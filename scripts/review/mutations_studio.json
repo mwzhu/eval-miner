@@ -1,0 +1,1584 @@
+[
+  {
+    "path": "src/evalminer/studio/jobs.py",
+    "old": "            return None if run.over else run",
+    "new": "            return run",
+    "tests": [
+      "tests/studio/test_jobs.py",
+      "tests/studio/test_remove_file.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/jobs.py",
+    "old": "                stopped = not run.over",
+    "new": "                stopped = True",
+    "tests": [
+      "tests/studio/test_jobs.py",
+      "tests/studio/test_remove_file.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/jobs.py",
+    "old": "                if name and not run.stop.is_set():",
+    "new": "                if name:",
+    "tests": [
+      "tests/studio/test_jobs.py",
+      "tests/studio/test_remove_file.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/jobs.py",
+    "old": "                run.over = True",
+    "new": "                run.over = False",
+    "tests": [
+      "tests/studio/test_jobs.py",
+      "tests/studio/test_remove_file.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/project.py",
+    "old": "        running = self._jobs.running()\n        self._sync()\n        return running",
+    "new": "        self._sync()\n        return self._jobs.running()",
+    "tests": [
+      "tests/studio/test_jobs.py",
+      "tests/studio/test_remove_file.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/project.py",
+    "old": "            if running is not None and self._jobs.given(running).kind == \"plan\":\n                raise Problem(\"The model is drafting",
+    "new": "            if False:\n                raise Problem(\"The model is drafting",
+    "tests": [
+      "tests/studio/test_jobs.py",
+      "tests/studio/test_remove_file.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/project.py",
+    "old": "{one.digest for one in self._files() if one.view.role == \"set\"}",
+    "new": "{one.digest for one in self._files()}",
+    "tests": [
+      "tests/studio/test_jobs.py",
+      "tests/studio/test_remove_file.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/project.py",
+    "old": "not set(given.set_files) <= {one.digest for one in self._files() if one.view.role == \"set\"}",
+    "new": "len(given.set_files) > sum(one.view.role == \"set\" for one in self._files())",
+    "tests": [
+      "tests/studio/test_jobs.py",
+      "tests/studio/test_remove_file.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/project.py",
+    "old": "                if running is not None:\n                    raise Busy(\"The model is still working on the last request. Wait for it, or stop it.\")\n                if self._wb is not None and self._unlanded() is not None:",
+    "new": "                if self._jobs.view() is not None and self._jobs.view().state == \"running\":\n                    raise Busy(\"The model is still working on the last request. Wait for it, or stop it.\")\n                if self._wb is not None and self._unlanded() is not None:",
+    "tests": [
+      "tests/studio/test_jobs.py",
+      "tests/studio/test_remove_file.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/project.py",
+    "old": "            if running is not None:\n                raise Problem(\"The model is reading the files now.",
+    "new": "            if job is not None and job.state == \"running\":\n                raise Problem(\"The model is reading the files now.",
+    "tests": [
+      "tests/studio/test_jobs.py",
+      "tests/studio/test_remove_file.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/project.py",
+    "old": "                        or any(now.get(source) != given.passages[source] for source in cited)):",
+    "new": "                        ):",
+    "tests": [
+      "tests/studio/test_jobs.py",
+      "tests/studio/test_remove_file.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/project.py",
+    "old": "                cited = {source for row in draft.rows for source in row.sources if source in given.passages}",
+    "new": "                cited = set(given.passages)",
+    "tests": [
+      "tests/studio/test_jobs.py",
+      "tests/studio/test_remove_file.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/project.py",
+    "old": "            if offer.parts != ():\n                # A result is applied",
+    "new": "            if True:\n                # A result is applied",
+    "tests": [
+      "tests/studio/test_jobs.py",
+      "tests/studio/test_remove_file.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/jobs.py",
+    "old": "                        write_atomic(folder / \"error.json\", _stopped_on(error, run.given.kind))",
+    "new": "                        raise",
+    "tests": [
+      "tests/studio/test_jobs.py",
+      "tests/studio/test_remove_file.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/jobs.py",
+    "old": "                if name and not run.stop.is_set():",
+    "new": "                if name and (name == \"error.json\" or not run.stop.is_set()):",
+    "tests": [
+      "tests/studio/test_jobs.py",
+      "tests/studio/test_remove_file.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/jobs.py",
+    "old": "        with run.gate:\n            return None if run.over else run",
+    "new": "        return None if run.over else run",
+    "tests": [
+      "tests/studio/test_jobs.py",
+      "tests/studio/test_remove_file.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/project.py",
+    "old": "            if running is not None and self._jobs.given(running).kind == \"plan\":",
+    "new": "            if running is not None:",
+    "tests": [
+      "tests/studio/test_jobs.py",
+      "tests/studio/test_remove_file.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/project.py",
+    "old": "            running = self._settle()\n            try:\n                known = self._jobs.view(offer.job)",
+    "new": "            self._sync()\n            running = self._jobs.running()\n            try:\n                known = self._jobs.view(offer.job)",
+    "tests": [
+      "tests/studio/test_jobs.py",
+      "tests/studio/test_remove_file.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/project.py",
+    "old": "            running = self._settle()\n            found = next(",
+    "new": "            self._sync()\n            running = self._jobs.running()\n            found = next(",
+    "tests": [
+      "tests/studio/test_jobs.py",
+      "tests/studio/test_remove_file.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/project.py",
+    "old": "            running = self._settle()\n            try:\n                known = self._jobs.view(request.id)",
+    "new": "            self._sync()\n            running = self._jobs.running()\n            try:\n                known = self._jobs.view(request.id)",
+    "tests": [
+      "tests/studio/test_jobs.py",
+      "tests/studio/test_remove_file.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/project.py",
+    "old": "            running = self._settle()\n            problem = sheet.plan_problem(plan)",
+    "new": "            self._sync()\n            running = self._jobs.running()\n            problem = sheet.plan_problem(plan)",
+    "tests": [
+      "tests/studio/test_jobs.py",
+      "tests/studio/test_remove_file.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/jobs.py",
+    "old": "            with run.gate:\n                run.stop.set()\n        for run in runs:",
+    "new": "            run.stop.set()\n        for run in runs:",
+    "tests": [
+      "tests/studio/test_jobs.py",
+      "tests/studio/test_remove_file.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/jobs.py",
+    "old": "            with run.gate:\n                # Read and acted on under one hold of the gate.",
+    "new": "            if True:\n                # Read and acted on under one hold of the gate.",
+    "tests": [
+      "tests/studio/test_jobs.py",
+      "tests/studio/test_remove_file.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/project.py",
+    "old": "            if known is not None and known.id != self._jobs.view().id:",
+    "new": "            if False:",
+    "tests": [
+      "tests/studio/test_jobs.py",
+      "tests/studio/test_remove_file.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/jobs.py",
+    "old": "says why\n                        write_atomic(folder / \"error.json\", _stopped_on(error, run.given.kind))",
+    "new": "says why\n                        if name != \"draft.json\":\n                            raise\n                        write_atomic(folder / \"error.json\", _stopped_on(error, run.given.kind))",
+    "tests": [
+      "tests/studio/test_jobs.py",
+      "tests/studio/test_remove_file.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/jobs.py",
+    "old": "            with run.gate:\n                run.stop.set()\n        for run in runs:\n            if run.thread:\n                run.thread.join(timeout=STOP_SECONDS)",
+    "new": "            run.stop.set()\n        for run in runs:\n            if run.thread:\n                run.thread.join(timeout=5)",
+    "tests": [
+      "tests/studio/test_jobs.py",
+      "tests/studio/test_remove_file.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/jobs.py",
+    "old": "            with run.gate:\n                run.stop.set()\n        for run in runs:",
+    "new": "            if run.gate.acquire(blocking=False):\n                run.stop.set()\n                run.gate.release()\n        for run in runs:",
+    "tests": [
+      "tests/studio/test_jobs.py",
+      "tests/studio/test_remove_file.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/project.py",
+    "old": "            if known is not None and known.id != self._jobs.view().id:",
+    "new": "            if known is not None and known.state != \"ready\" and known.id != self._jobs.view().id:",
+    "tests": [
+      "tests/studio/test_jobs.py",
+      "tests/studio/test_remove_file.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/sheet.py",
+    "old": "            if one.typed and swap.new is not None:",
+    "new": "            if swap.new is not None:",
+    "tests": [
+      "tests/studio/test_stream_sheet.py",
+      "tests/studio/test_stream_said.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/sheet.py",
+    "old": "            if (whole and not result.every) or (not whole and result.family != new.family):",
+    "new": "            if not whole and result.family != new.family:",
+    "tests": [
+      "tests/studio/test_stream_sheet.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/sheet.py",
+    "old": "            if _judged(name, judged) or row.status == \"out\":",
+    "new": "            if row.status == \"out\":",
+    "tests": [
+      "tests/studio/test_stream_sheet.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/sheet.py",
+    "old": "            if old is None or old.id != new.replaces or (whole and new.family in busy):",
+    "new": "            if old is None or (whole and new.family in busy):",
+    "tests": [
+      "tests/studio/test_stream_sheet.py",
+      "tests/studio/test_stream_said.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/project.py",
+    "old": "            busy = {one.family for one in look.asked if one.family is not None and look.states[one.say.id] in OPEN}",
+    "new": "            busy = set()",
+    "tests": [
+      "tests/studio/test_stream_said.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/sheet.py",
+    "old": "    if case is None and answer is None:\n        return False, None",
+    "new": "    if case is None or answer is None:\n        return False, None",
+    "tests": [
+      "tests/studio/test_stream_sheet.py",
+      "tests/studio/test_stream.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/project.py",
+    "old": "            if broken:\n                examples = len(",
+    "new": "            if False:\n                examples = len(",
+    "tests": [
+      "tests/studio/test_stream.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/sheet.py",
+    "old": "        taken = swap.unkept in landings and judged.get(swap.unkept, (0, \"in\"))[1] == \"out\"",
+    "new": "        taken = False",
+    "tests": [
+      "tests/studio/test_stream_sheet.py",
+      "tests/studio/test_stream_property.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/sheet.py",
+    "old": "unkept=unkept, rekept=rekept, tags=swap.tags if rekept else {}))",
+    "new": "unkept=unkept, rekept=rekept, tags={}))",
+    "tests": [
+      "tests/studio/test_stream_sheet.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/sheet.py",
+    "old": "        if size + len(line.say) + 1 > BRIEF_CHARS:\n            break",
+    "new": "        if False:\n            break",
+    "tests": [
+      "tests/studio/test_stream_sheet.py",
+      "tests/studio/test_lessons.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/sheet.py",
+    "old": "    for pref in reversed(list(prefs)[-MAX_PREFS:]):",
+    "new": "    for pref in reversed(list(prefs)):",
+    "tests": [
+      "tests/studio/test_stream_sheet.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/project.py",
+    "old": "            if any(other.family == one.family for other in others if other.n < one.n) if one.family is not None else others:",
+    "new": "            if False if one.family is not None else others:",
+    "tests": [
+      "tests/studio/test_stream_said.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/project.py",
+    "old": "            if any(other.family == one.family for other in others if other.n < one.n) if one.family is not None else others:",
+    "new": "            if any(other.family == one.family for other in others if other.n < one.n) if one.family is not None else False:",
+    "tests": [
+      "tests/studio/test_stream_said.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/project.py",
+    "old": "            elif id in landed:\n                states[id] = \"landed\"",
+    "new": "            elif False:\n                states[id] = \"landed\"",
+    "tests": [
+      "tests/studio/test_stream_said.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/project.py",
+    "old": "            made = self._made(by)\n            if made is not None:\n                head, record = made",
+    "new": "            made = self._made(by)\n            if False:\n                head, record = made",
+    "tests": [
+      "tests/studio/test_stream.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/project.py",
+    "old": "            made = self._made(f\"undo:{undo.id}\")\n            if made is not None:",
+    "new": "            made = self._made(f\"undo:{undo.id}\")\n            if False:",
+    "tests": [
+      "tests/studio/test_stream_said.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/project.py",
+    "old": "        if pending is None or pending.pending is None or pending.meta.landed:",
+    "new": "        if pending is None or pending.pending is None:",
+    "tests": [
+      "tests/studio/test_server.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/project.py",
+    "old": "        made = self._unlanded()\n        if made is None:\n            return None\n        assert made.pending is not None",
+    "new": "        made = self._unlanded()\n        if True:\n            return None\n        assert made.pending is not None",
+    "tests": [
+      "tests/studio/test_server.py",
+      "tests/studio/test_stream_crash.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/project.py",
+    "old": "            if later.pending is not None:\n                self._jobs.discard(later.pending.job)",
+    "new": "            if False:\n                self._jobs.discard(later.pending.job)",
+    "tests": [
+      "tests/studio/test_stream.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/project.py",
+    "old": "            if not stands or self._said.exists(id):",
+    "new": "            if not stands:",
+    "tests": [
+      "tests/studio/test_stream.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/project.py",
+    "old": "            if look.states[id] in (\"landed\", \"answered\") and not self._said.forgotten(id):",
+    "new": "            if look.states[id] in (\"landed\", \"answered\"):",
+    "tests": [
+      "tests/studio/test_stream_said.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/project.py",
+    "old": "            if any(one.id != row.id and (one.input, one.answer, one.points) == (text, answer, points) for one in now.values()):",
+    "new": "            if False:",
+    "tests": [
+      "tests/studio/test_stream.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/sheet.py",
+    "old": "        tags = {**row.tags, **answer.edits}",
+    "new": "        tags = dict(row.tags)",
+    "tests": [
+      "tests/studio/test_stream.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/sheet.py",
+    "old": "            if swap.unkept and swap.unkept == answer_key(example_of(swap.unkept)):\n                judge(swap.unkept, \"out\")",
+    "new": "            if False:\n                judge(swap.unkept, \"out\")",
+    "tests": [
+      "tests/studio/test_stream_sheet.py",
+      "tests/studio/test_stream.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/sheet.py",
+    "old": "            mined=\"out\" if row.id in hidden else row.status,",
+    "new": "            mined=row.status,",
+    "tests": [
+      "tests/studio/test_stream_kept.py",
+      "tests/studio/test_stream_sheet.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/sheet.py",
+    "old": "mined_why=SUPERSEDED if row.id in hidden else row.why if row.status == \"out\" else \"\", can_include=True,",
+    "new": "mined_why=row.why if row.status == \"out\" else \"\", can_include=True,",
+    "tests": [
+      "tests/studio/test_stream_sheet.py",
+      "tests/studio/test_stream_kept.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/sheet.py",
+    "old": "        if after is not None and (_superseded(before) or _superseded(after)):",
+    "new": "        if False:",
+    "tests": [
+      "tests/studio/test_stream_kept.py",
+      "tests/studio/test_stream_sheet.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/sheet.py",
+    "old": "        if after is not None and (_superseded(before) or _superseded(after)):",
+    "new": "        if after is not None:",
+    "tests": [
+      "tests/studio/test_stream_sheet.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/sheet.py",
+    "old": "        if after is not None and (_superseded(before) or _superseded(after)):",
+    "new": "        if after is not None and _superseded(after):",
+    "tests": [
+      "tests/studio/test_stream_sheet.py",
+      "tests/studio/test_stream_kept.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/sheet.py",
+    "old": "        if after is not None and (_superseded(before) or _superseded(after)):",
+    "new": "        if after is not None and _superseded(before):",
+    "tests": [
+      "tests/studio/test_stream_sheet.py",
+      "tests/studio/test_stream_kept.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/sheet.py",
+    "old": "        if entry.change.id.startswith(LANDING):\n            continue",
+    "new": "        if False:\n            continue",
+    "tests": [
+      "tests/studio/test_stream.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/sheet.py",
+    "old": "            if swap.unkept and swap.unkept == answer_key(example_of(swap.unkept)):",
+    "new": "            if swap.unkept:",
+    "tests": [
+      "tests/studio/test_stream_kept.py",
+      "tests/studio/test_stream_sheet.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/sheet.py",
+    "old": "was_kept=still_unkept(swap, row, state))",
+    "new": "was_kept=False)",
+    "tests": [
+      "tests/studio/test_stream_kept.py",
+      "tests/studio/test_stream_said.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/project.py",
+    "old": "            return scratch, sheet.to_pool(spec, plan, rows, scratch.fingerprint, self._passages(), meta.history)",
+    "new": "            return scratch, sheet.to_pool(spec, plan, rows, scratch.fingerprint, self._passages())",
+    "tests": [
+      "tests/studio/test_stream_kept.py",
+      "tests/studio/test_stream_property.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/project.py",
+    "old": "                unkept=sum(sheet.still_unkept(swap, now.get(swap.family), shown.get(swap.family, \"out\"))\n                           for swap in swaps),",
+    "new": "                unkept=0,",
+    "tests": [
+      "tests/studio/test_stream_kept.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/project.py",
+    "old": "    return LESSON_FIRST if reason == \"contested\" else say or NOT_TAKEN",
+    "new": "    return say or NOT_TAKEN",
+    "tests": [
+      "tests/studio/test_stream_failed.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/jobs.py",
+    "old": "    if one and reason == asks.NO_DROP:",
+    "new": "    if False:",
+    "tests": [
+      "tests/studio/test_stream_failed.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/jobs.py",
+    "old": "    if one and reason == asks.UNCHANGED:",
+    "new": "    if False:",
+    "tests": [
+      "tests/studio/test_stream_failed.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/jobs.py",
+    "old": "    if one and reason == asks.UNCHANGED:",
+    "new": "    if reason == asks.UNCHANGED:",
+    "tests": [
+      "tests/studio/test_stream_failed.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/jobs.py",
+    "old": "    if one and reason == asks.TAKEN:",
+    "new": "    if False:",
+    "tests": [
+      "tests/studio/test_stream_failed.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/jobs.py",
+    "old": "    if reason.startswith(\"command timed out\"):",
+    "new": "    if False:",
+    "tests": [
+      "tests/studio/test_stream_failed.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/jobs.py",
+    "old": "    if reason.startswith(\"the reply is over\"):",
+    "new": "    if False:",
+    "tests": [
+      "tests/studio/test_stream_failed.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/jobs.py",
+    "old": "    if reason.startswith(\"command exited\"):",
+    "new": "    if False:",
+    "tests": [
+      "tests/studio/test_stream_failed.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/jobs.py",
+    "old": "    if reason.startswith(\"the command wrote over\"):",
+    "new": "    if False:",
+    "tests": [
+      "tests/studio/test_stream_failed.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/jobs.py",
+    "old": "        line = \" \".join(reason.partition(\": \")[2].strip().rsplit(\"\\n\", 1)[-1].split())",
+    "new": "        line = \" \".join(reason.partition(\": \")[2].split())",
+    "tests": [
+      "tests/studio/test_stream_failed.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/jobs.py",
+    "old": "        line = line if len(line) <= 160 else line[:159].rstrip() + \"…\"",
+    "new": "        pass",
+    "tests": [
+      "tests/studio/test_stream_failed.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/jobs.py",
+    "old": "        return f\"the model command failed with “{line}”\" if line else \"the model command failed\"",
+    "new": "        return f\"the model command failed with “{line}”\"",
+    "tests": [
+      "tests/studio/test_stream_failed.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/jobs.py",
+    "old": "    if kind == INSTRUCT:\n        return json.dumps({\"error\": \"The app hit",
+    "new": "    if False:\n        return json.dumps({\"error\": \"The app hit",
+    "tests": [
+      "tests/studio/test_stream_failed.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/jobs.py",
+    "old": "            raise _JobFailed(_no_result(str(error), one=True)) from None",
+    "new": "            raise _JobFailed(_no_result(str(error), one=False)) from None",
+    "tests": [
+      "tests/studio/test_stream_failed.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/jobs.py",
+    "old": "    if run.failures and not (rewritten or dropped or added):\n        raise _JobFailed(_no_result(run.failures[0], one=False))",
+    "new": "    if run.failures and not (rewritten or dropped or added):\n        raise _JobFailed(_no_result(run.failures[0], one=True))",
+    "tests": [
+      "tests/studio/test_stream_failed.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/project.py",
+    "old": "                failed=draft.failed_asks if state == \"landed\" and draft is not None else 0, at=one.at,",
+    "new": "                failed=0, at=one.at,",
+    "tests": [
+      "tests/studio/test_stream_failed.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/sheet.py",
+    "old": "    return touched.get(old.family, -1) > revision or any(",
+    "new": "    return any(",
+    "tests": [
+      "tests/studio/test_stream_meanwhile.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/sheet.py",
+    "old": "    return touched.get(old.family, -1) > revision or any(",
+    "new": "    return touched.get(old.family, -1) > revision or False and any(",
+    "tests": [
+      "tests/studio/test_stream_meanwhile.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/sheet.py",
+    "old": "    return touched.get(old.family, -1) > revision or any(",
+    "new": "    return touched.get(old.family, -1) >= revision or any(",
+    "tests": [
+      "tests/studio/test_stream_meanwhile.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/sheet.py",
+    "old": "        judged[key][0] > seq for key in (case_key(old.id), answer_key(old.id)) if key in judged)",
+    "new": "        judged[key][0] >= seq for key in (case_key(old.id), answer_key(old.id)) if key in judged)",
+    "tests": [
+      "tests/studio/test_stream_meanwhile.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/sheet.py",
+    "old": "            if _moved(result, old, judged, touched):",
+    "new": "            if False:",
+    "tests": [
+      "tests/studio/test_stream_meanwhile.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/sheet.py",
+    "old": "            if row is None or row.family in busy or _moved(result, row, judged, touched):",
+    "new": "            if row is None or row.family in busy:",
+    "tests": [
+      "tests/studio/test_stream_meanwhile.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/project.py",
+    "old": "            seen=self._wb.seq)",
+    "new": "            seen=None)",
+    "tests": [
+      "tests/studio/test_stream_meanwhile.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/project.py",
+    "old": "                    saw=draft.saw, rows=",
+    "new": "                    saw=None, rows=",
+    "tests": [
+      "tests/studio/test_stream_meanwhile.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/project.py",
+    "old": "                                           results, busy, touched)",
+    "new": "                                           results, busy)",
+    "tests": [
+      "tests/studio/test_stream_meanwhile.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/jobs.py",
+    "old": "                     saw=None if given.seen is None else (given.seen, given.born - 1), **made)",
+    "new": "                     saw=None if given.seen is None else (given.seen, given.born), **made)",
+    "tests": [
+      "tests/studio/test_stream_meanwhile.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/project.py",
+    "old": "        made = later if later is not None or self._facts().entries else current",
+    "new": "        made = later",
+    "tests": [
+      "tests/studio/test_stream_crash.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/project.py",
+    "old": "            if made is not None:\n                self._finish(commit)",
+    "new": "            if False:\n                self._finish(commit)",
+    "tests": [
+      "tests/studio/test_stream_crash.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/project.py",
+    "old": "                if self._wb is not None and self._unlanded() is not None:",
+    "new": "                if False:",
+    "tests": [
+      "tests/studio/test_stream_crash.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/project.py",
+    "old": "                     waits=self._unlanded() is not None)",
+    "new": "                     waits=False)",
+    "tests": [
+      "tests/studio/test_stream_crash.py",
+      "tests/studio/test_server.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/project.py",
+    "old": "        if status in REFUSED:\n            refused = json.loads(answer)",
+    "new": "        if True:\n            refused = json.loads(answer)",
+    "tests": [
+      "tests/studio/test_stream_crash.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/project.py",
+    "old": "        if self._engine is not None:\n            self._engine.close()\n            self._engine = None\n        return Unsure(UNSURE)",
+    "new": "        return Unsure(UNSURE)",
+    "tests": [
+      "tests/studio/test_stream_crash.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/project.py",
+    "old": "        except Exception as error:\n            raise self._unsure() from error",
+    "new": "        except ZeroDivisionError as error:\n            raise self._unsure() from error",
+    "tests": [
+      "tests/studio/test_stream_crash.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/server.py",
+    "old": "    except Unsure as error:",
+    "new": "    except ZeroDivisionError as error:",
+    "tests": [
+      "tests/studio/test_stream_crash.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/project.py",
+    "old": "            if any(sheet.example_of(j.item) in hidden for j in change.judgements):",
+    "new": "            if False:",
+    "tests": [
+      "tests/studio/test_stream_admit.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/project.py",
+    "old": "            if change.id.startswith(sheet.LANDING):",
+    "new": "            if False:",
+    "tests": [
+      "tests/studio/test_stream_admit.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/project.py",
+    "old": "        return made if made is not None and made.meta.landed and made.pending is not None else None",
+    "new": "        return made if made is not None and made.pending is not None else None",
+    "tests": [
+      "tests/studio/test_stream_admit.py",
+      "tests/studio/test_stream.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/said.py",
+    "old": "        return self.asked(id) is not None or (self._folder(id) / \"dismissed\").exists()",
+    "new": "        return self._folder(id).is_dir()",
+    "tests": [
+      "tests/studio/test_stream_said.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/said.py",
+    "old": "        return self.asked(id) is not None or (self._folder(id) / \"dismissed\").exists()",
+    "new": "        return self.asked(id) is not None",
+    "tests": [
+      "tests/studio/test_stream.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/sheet.py",
+    "old": "        taken = swap.unkept in landings and judged.get(swap.unkept, (0, \"in\"))[1] == \"out\"",
+    "new": "        taken = judged.get(swap.unkept, (0, \"in\"))[1] == \"out\"",
+    "tests": [
+      "tests/studio/test_stream_kept.py",
+      "tests/studio/test_stream_sheet.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/sheet.py",
+    "old": "            latest[j.item] = entry.change.id.startswith(LANDING)",
+    "new": "            latest[j.item] = True",
+    "tests": [
+      "tests/studio/test_stream_kept.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/project.py",
+    "old": "                                                  sheet.by_landing(entries))",
+    "new": "                                                  ())",
+    "tests": [
+      "tests/studio/test_stream_kept.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/sheet.py",
+    "old": "    return swap.gone is None or swap.gone.id not in held",
+    "new": "    return True",
+    "tests": [
+      "tests/studio/test_stream.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/project.py",
+    "old": "            if row is None or (edit.family is not None and row.family != edit.family):",
+    "new": "            if row is None:",
+    "tests": [
+      "tests/studio/test_stream.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/project.py",
+    "old": "                if not same or swap.old != edit.id or edit.family not in (None, swap.family):",
+    "new": "                if False:",
+    "tests": [
+      "tests/studio/test_stream.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/project.py",
+    "old": "                if not same or swap.old != edit.id or edit.family not in (None, swap.family):",
+    "new": "                if swap.old != edit.id or edit.family not in (None, swap.family):",
+    "tests": [
+      "tests/studio/test_stream.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/project.py",
+    "old": "                if not same or swap.old != edit.id or edit.family not in (None, swap.family):",
+    "new": "                if not same or edit.family not in (None, swap.family):",
+    "tests": [
+      "tests/studio/test_stream.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/project.py",
+    "old": "                if not same or swap.old != edit.id or edit.family not in (None, swap.family):",
+    "new": "                if not same or swap.old != edit.id:",
+    "tests": [
+      "tests/studio/test_stream.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/project.py",
+    "old": "            elif phase == \"queued\":",
+    "new": "            elif True:",
+    "tests": [
+      "tests/studio/test_stream_said.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/said.py",
+    "old": "        return datetime.fromtimestamp(min(times), UTC) if times else None",
+    "new": "        return datetime.fromtimestamp(max(times), UTC) if times else None",
+    "tests": [
+      "tests/studio/test_stream_meanwhile.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/said.py",
+    "old": "ENDED = (\"draft.json\", \"error.json\", \"refused.json\", \"cancelled\")",
+    "new": "ENDED = (\"draft.json\", \"error.json\", \"refused.json\")",
+    "tests": [
+      "tests/studio/test_stream_said.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/project.py",
+    "old": "said=tuple(one for one in views if one.state in AT_WORK or one.id in newest),",
+    "new": "said=tuple(one for one in views if one.id in newest),",
+    "tests": [
+      "tests/studio/test_stream_said.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/project.py",
+    "old": "        newest = {one.id for one in ended[-SAID_SHOWN:]}",
+    "new": "        newest = {one.id for one in ended}",
+    "tests": [
+      "tests/studio/test_stream_said.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/sheet.py",
+    "old": "    return swap.unkept is not None and now is not None and now.id == swap.new and state == \"check\"",
+    "new": "    return swap.unkept is not None and now is not None and now.id == swap.new",
+    "tests": [
+      "tests/studio/test_stream_kept.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/sheet.py",
+    "old": "    return swap.unkept is not None and now is not None and now.id == swap.new and state == \"check\"",
+    "new": "    return swap.unkept is not None and now is not None and state == \"check\"",
+    "tests": [
+      "tests/studio/test_stream_kept.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/sheet.py",
+    "old": "        for name in result.dropped if whole and result.every else ():",
+    "new": "        for name in result.dropped if result.every else ():",
+    "tests": [
+      "tests/studio/test_stream_sheet.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/sheet.py",
+    "old": "    for swap in landing.swaps:\n        now = live(ledger, hidden).get(swap.family)",
+    "new": "    for swap in landing.swaps[:1]:\n        now = live(ledger, hidden).get(swap.family)",
+    "tests": [
+      "tests/studio/test_stream_property.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/store.py",
+    "old": "    return {name for entry in entries for name in (entry.fingerprint, entry.change.rebase) if name}",
+    "new": "    return {name for entry in entries for name in (entry.fingerprint,) if name}",
+    "tests": [
+      "tests/studio/test_stream_crash.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/store.py",
+    "old": "    return {name for entry in entries for name in (entry.fingerprint, entry.change.rebase) if name}",
+    "new": "    return {name for entry in entries for name in (entry.change.rebase,) if name}",
+    "tests": [
+      "tests/studio/test_stream_crash.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/store.py",
+    "old": "    if held:\n        raise Held(n)",
+    "new": "    if False:\n        raise Held(n)",
+    "tests": [
+      "tests/studio/test_stream_crash.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/store.py",
+    "old": "    except (OSError, ValueError) as error:\n        raise Held(n) from error",
+    "new": "    except (OSError, ValueError):\n        held = False",
+    "tests": [
+      "tests/studio/test_stream_crash.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/store.py",
+    "old": "for line in log.split(b\"\\n\")[:-1]]",
+    "new": "for line in log.split(b\"\\n\")]",
+    "tests": [
+      "tests/studio/test_stream_crash.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/store.py",
+    "old": "    except FileNotFoundError:\n        return set()\n    # A last line without its newline",
+    "new": "    except FileNotFoundError:\n        raise\n    # A last line without its newline",
+    "tests": [
+      "tests/studio/test_stream_crash.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/project.py",
+    "old": "        except store.Held as error:\n            raise self._unsure() from error\n        self._installed(n)",
+    "new": "        except store.Held:\n            pass\n        self._installed(n)",
+    "tests": [
+      "tests/studio/test_stream_crash.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/project.py",
+    "old": "        except store.Held as error:\n            raise self._unsure() from error\n        self._installed(n)",
+    "new": "        except store.Held as error:\n            raise Unsure(UNSURE) from error\n        self._installed(n)",
+    "tests": [
+      "tests/studio/test_stream_crash.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/project.py",
+    "old": "            except store.Held as error:\n                raise self._unsure() from error",
+    "new": "            except ZeroDivisionError as error:\n                raise self._unsure() from error",
+    "tests": [
+      "tests/studio/test_stream_crash.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/project.py",
+    "old": "            self._drop(n)\n            raise",
+    "new": "            raise",
+    "tests": [
+      "tests/studio/test_stream_crash.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/project.py",
+    "old": "            self._drop(made.n)\n            return None",
+    "new": "            return None",
+    "tests": [
+      "tests/studio/test_stream_crash.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/project.py",
+    "old": "            if status not in (200, 409):\n                self._unsure()",
+    "new": "            if status != 409:\n                self._unsure()",
+    "tests": [
+      "tests/studio/test_stream_crash.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/project.py",
+    "old": "            if status not in (200, 409):\n                self._unsure()",
+    "new": "            if status != 200:\n                self._unsure()",
+    "tests": [
+      "tests/studio/test_stream_crash.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/project.py",
+    "old": "            if status not in (200, 409):\n                self._unsure()",
+    "new": "            if status is None:\n                self._unsure()",
+    "tests": [
+      "tests/studio/test_stream_crash.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/project.py",
+    "old": "            if status not in (200, 409):\n                self._unsure()",
+    "new": "            if status is not None and status not in (200, 409):\n                self._unsure()",
+    "tests": [
+      "tests/studio/test_stream_crash.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/server.py",
+    "old": "            if method == \"POST\" and rest == \"/api/commit\":\n                project.answered(",
+    "new": "            if False:\n                project.answered(",
+    "tests": [
+      "tests/studio/test_stream_crash.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/asks.py",
+    "old": "        if text != old and len(text) > limit:",
+    "new": "        if len(text) > limit:",
+    "tests": [
+      "tests/studio/test_stream.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/asks.py",
+    "old": "        if text != old and len(text) > limit:",
+    "new": "        if False:",
+    "tests": [
+      "tests/studio/test_stream.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/asks.py",
+    "old": "    if len(points) > max(MAX_POINTS, len(was.points)):",
+    "new": "    if len(points) > MAX_POINTS:",
+    "tests": [
+      "tests/studio/test_stream.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/asks.py",
+    "old": "    if len(points) > max(MAX_POINTS, len(was.points)):",
+    "new": "    if len(points) > max(MAX_POINTS, len(was.points)) + 1:",
+    "tests": [
+      "tests/studio/test_stream.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/asks.py",
+    "old": "    if any(len(point) > POINT_CHARS and point not in was.points for point in points):",
+    "new": "    if any(len(point) > POINT_CHARS for point in points):",
+    "tests": [
+      "tests/studio/test_stream.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/asks.py",
+    "old": "    if any(len(point) > POINT_CHARS and point not in was.points for point in points):",
+    "new": "    if False:",
+    "tests": [
+      "tests/studio/test_stream.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/project.py",
+    "old": "            problem = asks.too_long(row, title, text, answer, points)\n            if problem:\n                raise Problem(problem, 422)",
+    "new": "            problem = asks.too_long(row, title, text, answer, points)\n            if problem:\n                raise Problem(problem)",
+    "tests": [
+      "tests/studio/test_stream.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/sheet.py",
+    "old": "    return swap.unkept is not None and now is not None and now.id == swap.new and state == \"check\"",
+    "new": "    return swap.unkept is not None and now is not None and now.id == swap.new and state != \"kept\"",
+    "tests": [
+      "tests/studio/test_stream_kept.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/project.py",
+    "old": "now.get(swap.family), shown.get(swap.family, \"out\"))",
+    "new": "now.get(swap.family), \"check\")",
+    "tests": [
+      "tests/studio/test_stream_kept.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/project.py",
+    "old": "        ended = sorted((one for one in views if one.state not in AT_WORK), key=lambda one: one.ended or one.at)",
+    "new": "        ended = [one for one in views if one.state not in AT_WORK]",
+    "tests": [
+      "tests/studio/test_stream_said.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/project.py",
+    "old": "        ended = sorted((one for one in views if one.state not in AT_WORK), key=lambda one: one.ended or one.at)",
+    "new": "        ended = sorted((one for one in views if one.state not in AT_WORK), key=lambda one: one.at)",
+    "tests": [
+      "tests/studio/test_stream_said.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/project.py",
+    "old": "        ended = sorted((one for one in views if one.state not in AT_WORK), key=lambda one: one.ended or one.at)",
+    "new": "        ended = sorted((one for one in views if one.state not in AT_WORK), key=lambda one: one.ended)",
+    "tests": [
+      "tests/studio/test_stream_said.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/project.py",
+    "old": "f\"{'it' if record.kept == 1 else 'them'}.\")",
+    "new": "f\"{'it'}.\")",
+    "tests": [
+      "tests/studio/test_stream_said.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/project.py",
+    "old": "            self._drop(later.n)\n",
+    "new": "            pass\n",
+    "tests": [
+      "tests/studio/test_stream.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/project.py",
+    "old": "                        self._drop(pending.n)\n",
+    "new": "                        pass\n",
+    "tests": [
+      "tests/studio/test_proposal.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/store.py",
+    "old": "    except (OSError, ValueError) as error:\n        raise Held(n) from error",
+    "new": "    except OSError as error:\n        raise Held(n) from error",
+    "tests": [
+      "tests/studio/test_stream_crash.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/store.py",
+    "old": "    except (OSError, ValueError) as error:\n        raise Held(n) from error",
+    "new": "    except ValueError as error:\n        raise Held(n) from error",
+    "tests": [
+      "tests/studio/test_stream_crash.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/project.py",
+    "old": "            if status not in (200, 409):\n                self._unsure()",
+    "new": "            if status not in (200, 404, 409):\n                self._unsure()",
+    "tests": [
+      "tests/studio/test_stream_crash.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/project.py",
+    "old": "            if status not in (200, 409):\n                self._unsure()",
+    "new": "            if status not in (200, 409, 422):\n                self._unsure()",
+    "tests": [
+      "tests/studio/test_stream_crash.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/store.py",
+    "old": "    try:\n        log = (project / \"workbench\" / \"log.jsonl\").read_bytes()\n    except FileNotFoundError:\n        return set()",
+    "new": "    if not (project / \"workbench\" / \"log.jsonl\").exists():\n        return set()\n    log = (project / \"workbench\" / \"log.jsonl\").read_bytes()",
+    "tests": [
+      "tests/studio/test_stream_crash.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/store.py",
+    "old": "    except FileNotFoundError:\n        return set()\n    # A last line without its newline",
+    "new": "    except OSError:\n        return set()\n    # A last line without its newline",
+    "tests": [
+      "tests/studio/test_stream_crash.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/jobs.py",
+    "old": "        added = grow(said.count, (words, \"\") if words else None)",
+    "new": "        added = grow(said.count, None)",
+    "tests": [
+      "tests/studio/test_stream_new.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/jobs.py",
+    "old": "        added = grow(said.count, (words, \"\") if words else None)",
+    "new": "        added = grow(said.count, (words, \"\"))",
+    "tests": [
+      "tests/studio/test_stream_new.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/jobs.py",
+    "old": "        added = grow(said.count, (words, \"\") if words else None)",
+    "new": "        added = grow(1, (words, \"\") if words else None)",
+    "tests": [
+      "tests/studio/test_stream_new.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/jobs.py",
+    "old": "        if run.failures and not added:\n            raise",
+    "new": "        if run.failures:\n            raise",
+    "tests": [
+      "tests/studio/test_stream_new.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/jobs.py",
+    "old": "        if run.failures and not added:\n            raise",
+    "new": "        if False:\n            raise",
+    "tests": [
+      "tests/studio/test_stream_new.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/jobs.py",
+    "old": "        return draft(_grown(said.count, len(added)), rows=tuple(added))",
+    "new": "        return draft(_grown(said.count, len(added)), rows=())",
+    "tests": [
+      "tests/studio/test_stream_new.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/jobs.py",
+    "old": "        return draft(_grown(said.count, len(added)), rows=tuple(added))",
+    "new": "        return draft(\"\", rows=tuple(added))",
+    "tests": [
+      "tests/studio/test_stream_new.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/jobs.py",
+    "old": "    if wrote >= asked:\n        return \"\"\n    if asked == 1:",
+    "new": "    if wrote > asked:\n        return \"\"\n    if asked == 1:",
+    "tests": [
+      "tests/studio/test_stream_new.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/jobs.py",
+    "old": "    if said.scope == \"new\":\n",
+    "new": "    if said.scope == \"never\":\n",
+    "tests": [
+      "tests/studio/test_stream_new.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/asks.py",
+    "old": "        if wanted and wanted[1]:",
+    "new": "        if wanted:",
+    "tests": [
+      "tests/studio/test_stream_new.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/asks.py",
+    "old": "        elif wanted:\n            blocks.append(_block(\"INSTRUCTION\", wanted[0]))",
+    "new": "        elif wanted:\n            pass",
+    "tests": [
+      "tests/studio/test_stream_new.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/model.py",
+    "old": "            if self.count is None or not 1 <= self.count <= MAX_GROWN:",
+    "new": "            if self.count is None or not 0 <= self.count <= MAX_GROWN:",
+    "tests": [
+      "tests/studio/test_stream_new.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/model.py",
+    "old": "            if self.count is None or not 1 <= self.count <= MAX_GROWN:",
+    "new": "            if self.count is None or not 1 <= self.count:",
+    "tests": [
+      "tests/studio/test_stream_new.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/model.py",
+    "old": "            if self.count is None or not 1 <= self.count <= MAX_GROWN:",
+    "new": "            if self.count is None or not 1 <= self.count < MAX_GROWN:",
+    "tests": [
+      "tests/studio/test_stream_new.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/model.py",
+    "old": "            if self.target is not None:",
+    "new": "            if False:",
+    "tests": [
+      "tests/studio/test_stream_new.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/model.py",
+    "old": "        elif self.count is not None:",
+    "new": "        elif False:",
+    "tests": [
+      "tests/studio/test_stream_new.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/model.py",
+    "old": "        elif not self.text:",
+    "new": "        elif False:",
+    "tests": [
+      "tests/studio/test_stream_new.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/project.py",
+    "old": "count=one.say.count, family=one.family,",
+    "new": "family=one.family,",
+    "tests": [
+      "tests/studio/test_stream_new.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/project.py",
+    "old": "left_out=sum(swap.how == \"added\" and shown.get(swap.family) == \"out\" for swap in swaps),",
+    "new": "left_out=sum(swap.how == \"added\" and shown.get(swap.family) != \"out\" for swap in swaps),",
+    "tests": [
+      "tests/studio/test_stream_new.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/project.py",
+    "old": "left_out=sum(swap.how == \"added\" and shown.get(swap.family) == \"out\" for swap in swaps),",
+    "new": "left_out=0,",
+    "tests": [
+      "tests/studio/test_stream_new.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/server.py",
+    "old": "issue['msg'].removeprefix('Value error, ')",
+    "new": "issue['msg']",
+    "tests": [
+      "tests/studio/test_stream_said.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/jobs.py",
+    "old": "    if asked == 1:\n        return \"The model did not write the example you asked for.\"",
+    "new": "    if asked == 0:\n        return \"The model did not write the example you asked for.\"",
+    "tests": [
+      "tests/studio/test_stream_new.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/jobs.py",
+    "old": "        known = {*given.taken, *(row.family for row in given.rows)}",
+    "new": "        known = {*given.taken}",
+    "tests": [
+      "tests/studio/test_stream_new.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/jobs.py",
+    "old": "    wrote = [[row for row in rows if row.id not in known]",
+    "new": "    wrote = [[row for row in rows]",
+    "tests": [
+      "tests/studio/test_stream_new.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/model.py",
+    "old": "    count: StrictInt | None = None",
+    "new": "    count: int | None = None",
+    "tests": [
+      "tests/studio/test_stream_new.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/jobs.py",
+    "old": "        wrote, _ = _grow(run, [(*batch, plan) for batch in batches], _in_set(given), known)",
+    "new": "        wrote, _ = _grow(run, [(*batch, plan) for batch in batches], _in_set(given))",
+    "tests": [
+      "tests/studio/test_stream_new.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/jobs.py",
+    "old": "        known = {*given.taken, *(row.family for row in given.rows)}",
+    "new": "        known = {*given.taken, *(row.id for row in given.rows)}",
+    "tests": [
+      "tests/studio/test_stream_new.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/jobs.py",
+    "old": "        known = {*given.taken, *(row.family for row in given.rows)}",
+    "new": "        known = {*(row.family for row in given.rows)}",
+    "tests": [
+      "tests/studio/test_stream_new.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/jobs.py",
+    "old": "        known = {*given.taken, *(row.family for row in given.rows)}",
+    "new": "        known = {*given.taken, *given.taken.values()}",
+    "tests": [
+      "tests/studio/test_stream_new.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/project.py",
+    "old": "told=f\"pref:{pref.id}\" in told)",
+    "new": "told=True)",
+    "tests": [
+      "tests/studio/test_lessons.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/project.py",
+    "old": "told=f\"pref:{pref.id}\" in told)",
+    "new": "told=f\"pref:{pref.id}\" not in told)",
+    "tests": [
+      "tests/studio/test_stream_said.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/project.py",
+    "old": "text=words[pref.id],",
+    "new": "text=pref.say,",
+    "tests": [
+      "tests/studio/test_stream_said.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/project.py",
+    "old": "notes=unread, brief=brief, prefs=listed,",
+    "new": "notes=unread, brief=brief,",
+    "tests": [
+      "tests/studio/test_stream_said.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/project.py",
+    "old": "                           for pref in prefs)\n",
+    "new": "                           for pref in prefs[1:])\n",
+    "tests": [
+      "tests/studio/test_stream_said.py"
+    ]
+  },
+  {
+    "path": "src/evalminer/studio/project.py",
+    "old": "                           for pref in prefs)\n",
+    "new": "                           for pref in reversed(prefs))\n",
+    "tests": [
+      "tests/studio/test_stream_said.py"
+    ]
+  }
+]

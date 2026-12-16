@@ -1,0 +1,122 @@
+# Infra PR review: given an infrastructure change at one revision, find the defects in it.
+# Cases come from review threads on past pull requests. A thread becomes a reference finding
+# only when an outside person raised it, or a later commit in the same pull request fixed it.
+name: infra-pr-review
+version: 2
+description: >
+  Review an infrastructure pull request at a pinned revision and report the defects in it.
+  Reference findings are restated from review threads that people or review bots opened on
+  that revision. The model never adds a finding of its own.
+
+source:
+  kind: github_pulls
+  options:
+    repo: braincompany/brainco
+    created_between: ["2026-10-16T00:00:00Z", "2026-11-13T23:59:59Z"]
+    states: [merged, closed]
+
+actors:
+  macroscopeapp: agent
+  brainco-ai-coder: system
+  katbrainco: system
+  linear: system
+  brainco-atlantis: system
+  github-actions: system
+
+evidence:
+  kinds: [inline_comment]
+  actors: [person, agent]
+
+cut:
+  strategy: best_round
+  # A pull request can have more than one review round, each on its own commit. One round per
+  # pull request picked a different commit than the hand-built set in 2 of 10 pull requests;
+  # two rounds matched all 10. Rounds of one pull request share a family, so a split by family
+  # keeps them together.
+  max_per_episode: 2
+  case_attrs: [number]
+  controls:
+    max: 10
+    terminal: [merged]
+    require:
+      kinds: [review]
+      actors: [person]
+      exclude_owner: true
+      attrs: {state: [APPROVED]}
+    forbid:
+      kinds: [review]
+      attrs: {state: [CHANGES_REQUESTED]}
+
+label:
+  shape: findings
+  channel: review-thread
+  severities: [critical, high, medium, low]
+  categories: [correctness, security_safety, tests_regressions, design_slop, suggestions_nits]
+  drop_categories: [suggestions_nits]
+  prompt: |
+    You are turning code review history into reference findings for an evaluation set.
+
+    Below is one pull request. Each DRAFT is a review thread that someone opened on a specific
+    revision, with its replies and with the later revisions that changed the same file. Restate
+    what the reviewer found. Never add a defect that no thread raised.
+
+    Rules.
+    1. A finding is a concrete defect in the change: wrong behaviour, a security or safety gap,
+       a plan or deploy that breaks, data loss, a regression, or a required piece that is missing.
+       Use only what the thread and the later revisions show.
+    2. Drop a draft, with a short reason, when it is a question or discussion that claims no
+       defect, a style or naming or wording nit, a request for more tests or docs and nothing
+       else, a preference between valid options, an automated notice, or a concern the author
+       rebutted and the reviewer accepted.
+    3. When several drafts raise the same defect, write one finding that cites all of them.
+    4. Every draft id appears exactly once, in one finding's `cites` or in `dropped`.
+    5. `quote` is a span of 8 to 40 consecutive words copied exactly from the opening comment
+       of one cited draft. Pick the span that states the defect.
+    6. `corrected_by` is the id of the later revision whose change fixes this defect. Choose it
+       from the later revisions listed under a cited draft. Use null when none of them fixes it.
+    7. `statement` has exactly five lines. Line 1 is a short title. Line 2 is the mechanism in
+       one sentence. Line 3 starts with "Trigger:". Line 4 starts with "Impact:". Line 5 starts
+       with "Feasible correction:". Describe the defect as it stands in the revision the
+       reviewer saw. Do not mention the review, the reviewer, the thread or any later commit.
+    8. `title` repeats line 1 of the statement.
+    9. `severity` is one of: {severities}. `category` is one of: {categories}.
+
+    {episode}
+
+gates:
+  - gate: size
+    max_units: 400
+    max_chars: 2000000
+  - gate: no_leak
+    max_shared_words: 8
+  - gate: verify
+    prompt: |
+      You are checking reference findings for an evaluation set. Each CLAIM below was restated
+      from review evidence. For every claim, answer whether it is supported.
+
+      A claim is supported when both hold.
+      1. It asserts nothing about the defect beyond what its evidence shows. The evidence is the
+         review thread and, where given, the later change that fixed it.
+      2. The defect is present in the pinned revision shown under MATERIAL.
+
+      Return one check per claim id, with `supported` and a one sentence `reason`.
+
+      {case}
+
+family:
+  attr: title
+  pattern: "[A-Z]{2,}-[0-9]+"
+
+export:
+  kind: infra_review
+  options:
+    input_template: |-
+      Review the exact infrastructure change in {pin[repo]} PR #{attrs[number]}.
+      Head: {pin[head_sha]}
+      Diff base: {pin[base_sha]}
+      Revision time: {revision_at}
+      The full diff and tracked repository are supplied by the pinned repository tools. No saved Terraform plan is supplied.
+    areas: [infrastructure]
+    context_tier: Unknown
+    readiness: Unknown
+    control_source_label: approved-without-review-threads

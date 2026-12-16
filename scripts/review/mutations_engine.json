@@ -1,0 +1,154 @@
+[
+ {
+  "path": "src/evalminer/workbench/core.py",
+  "old": "    if change.rebase is not None:\n        return ()\n    if refusal.reason == \"budget\":",
+  "new": "    if refusal.reason == \"budget\":",
+  "tests": [
+   "tests/workbench/test_core.py"
+  ]
+ },
+ {
+  "path": "src/evalminer/workbench/core.py",
+  "old": "if refusal.reason == \"born_contested\" and len(change.add_rules) == 1:",
+  "new": "if refusal.reason == \"born_contested\":",
+  "tests": [
+   "tests/workbench/test_core.py"
+  ]
+ },
+ {
+  "path": "src/evalminer/workbench/core.py",
+  "old": "if option and not (tidy and option.exceptions):",
+  "new": "if option:",
+  "tests": [
+   "tests/workbench/test_core.py"
+  ]
+ },
+ {
+  "path": "src/evalminer/workbench/core.py",
+  "old": "sum(stances.get(k) is True for k in set(seeds)) < 3):",
+  "new": "sum(stances.get(k) is True for k in set(seeds)) < 2):",
+  "tests": [
+   "tests/workbench/test_core.py"
+  ]
+ },
+ {
+  "path": "src/evalminer/workbench/core.py",
+  "old": "or (tidy and sum(stances.get(k) is True for k in set(seeds)) < 3):",
+  "new": "or False:",
+  "tests": [
+   "tests/workbench/test_core.py"
+  ]
+ },
+ {
+  "path": "src/evalminer/workbench/core.py",
+  "old": "sum(stances.get(k) is True for k in set(seeds)) < 3):",
+  "new": "sum(k in stances for k in set(seeds)) < 3):",
+  "tests": [
+   "tests/workbench/test_core.py"
+  ]
+ },
+ {
+  "path": "src/evalminer/workbench/core.py",
+  "old": "sum(stances.get(k) is True for k in set(seeds)) < 3):",
+  "new": "sum(stances.get(k) is True for k in seeds) < 3):",
+  "tests": [
+   "tests/workbench/test_core.py"
+  ]
+ },
+ {
+  "path": "src/evalminer/workbench/core.py",
+  "old": "and f.key in state.judgements\n                         for f in diff.flips),",
+  "new": "and f.key in state.judgements\n                         for f in moved),",
+  "tests": [
+   "tests/workbench/test_core.py"
+  ]
+ },
+ {
+  "path": "src/evalminer/workbench/core.py",
+  "old": "f.before.decision == \"in\" and f.key in state.judgements\n",
+  "new": "f.before.decision == \"in\"\n",
+  "tests": [
+   "tests/workbench/test_core.py"
+  ]
+ },
+ {
+  "path": "src/evalminer/workbench/core.py",
+  "old": "for f in moved),\n        kept_emptied",
+  "new": "for f in diff.flips),\n        kept_emptied",
+  "tests": [
+   "tests/workbench/test_core.py"
+  ]
+ },
+ {
+  "path": "src/evalminer/workbench/core.py",
+  "old": "            if added:\n                raise _refuse(\"born_contested\",",
+  "new": "            if added and False:\n                raise _refuse(\"born_contested\",",
+  "tests": [
+   "tests/workbench/test_core.py"
+  ]
+ },
+ {
+  "path": "src/evalminer/workbench/core.py",
+  "old": "decision=\"in\" if rule.edits else \"out\", revises=entry.seq,",
+  "new": "decision=\"in\" if rule.edits else \"out\", revises=state.seq,",
+  "tests": [
+   "tests/workbench/test_core.py"
+  ]
+ },
+ {
+  "path": "src/evalminer/workbench/core.py",
+  "old": "kept_as = {k: v for k, v in _fits(pool, item, j.edits).items() if k not in rule.edits}",
+  "new": "kept_as = dict(_fits(pool, item, j.edits))",
+  "tests": [
+   "tests/workbench/test_core.py"
+  ]
+ },
+ {
+  "path": "src/evalminer/workbench/core.py",
+  "old": "    if kept_as and not _applies(item.model_copy(update={\"facets\": {**item.facets, **kept_as}}), rule):\n        return None\n    return False",
+  "new": "    return False",
+  "tests": [
+   "tests/workbench/test_core.py"
+  ]
+ },
+ {
+  "path": "src/evalminer/workbench/core.py",
+  "old": "    if rule.effect == \"edit\" and all(j.edits.get(k, item.facets.get(k)) == v for k, v in rule.edits.items()):\n        return True\n    kept_as",
+  "new": "    carries = rule.effect == \"edit\" and all(j.edits.get(k, item.facets.get(k)) == v for k, v in rule.edits.items())\n    kept_as",
+  "tests": [
+   "tests/workbench/test_core.py"
+  ]
+ },
+ {
+  "path": "src/evalminer/workbench/core.py",
+  "old": "    if change.rebase is not None:\n        return ()\n    if refusal.reason == \"budget\":",
+  "new": "    if change.rebase is not None and refusal.reason != \"budget\":\n        return ()\n    if refusal.reason == \"budget\":",
+  "tests": [
+   "tests/workbench/test_core.py"
+  ]
+ },
+ {
+  "path": "src/evalminer/workbench/core.py",
+  "old": "cases_returned=sum(f.before.by == \"empty\" and f.after.decision == \"in\" for f in moved),",
+  "new": "cases_returned=0,",
+  "tests": [
+   "tests/workbench/test_core.py"
+  ]
+ },
+ {
+  "path": "src/evalminer/workbench/core.py",
+  "old": "cases_returned=sum(f.before.by == \"empty\" and f.after.decision == \"in\" for f in moved),",
+  "new": "cases_returned=sum(f.after.decision == \"in\" for f in moved),",
+  "tests": [
+   "tests/workbench/test_core.py"
+  ]
+ },
+ {
+  "path": "src/evalminer/workbench/core.py",
+  "old": "cases_returned=sum(f.before.by == \"empty\" and f.after.decision == \"in\" for f in moved),",
+  "new": "cases_returned=sum(f.before.by == \"empty\" and f.after.decision == \"in\" for f in diff.flips),",
+  "tests": [
+   "tests/workbench/test_core.py"
+  ]
+ }
+]

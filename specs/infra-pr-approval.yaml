@@ -1,0 +1,57 @@
+# Infra PR approval: given a pull request at the revision a reviewer first ruled on, predict
+# that ruling. Same source as infra-pr-review. Different evidence, cut, label and output format.
+# This file is the whole workflow. No code changed to add it.
+name: infra-pr-approval
+version: 1
+description: >
+  Decide whether to approve an infrastructure pull request or request changes. The reference
+  answer is the first decisive review an outside person submitted.
+
+source:
+  kind: github_pulls
+  options:
+    repo: braincompany/brainco
+    created_between: ["2026-10-16T00:00:00Z", "2026-11-13T23:59:59Z"]
+    states: [merged, closed]
+
+actors:
+  macroscopeapp: agent
+  brainco-ai-coder: system
+  katbrainco: system
+  linear: system
+  brainco-atlantis: system
+  github-actions: system
+
+evidence:
+  kinds: [review]
+  actors: [person]
+  exclude_owner: true
+  attrs: {state: [APPROVED, CHANGES_REQUESTED]}
+
+cut:
+  strategy: first_evidence
+  case_attrs: [number]
+
+label:
+  shape: verdict
+  channel: first-human-review
+  value_attr: state
+  values:
+    APPROVED: approve
+    CHANGES_REQUESTED: request_changes
+
+gates:
+  - gate: no_leak
+    max_shared_words: 8
+
+export:
+  kind: case_yaml
+  options:
+    file: cases.yaml
+    purpose: capability
+    input_template: |-
+      Decide whether to approve this infrastructure change or request changes.
+      Repository: {pin[repo]} PR #{attrs[number]}
+      Head: {pin[head_sha]}
+      Diff base: {pin[base_sha]}
+      Revision time: {revision_at}

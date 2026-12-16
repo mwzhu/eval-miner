@@ -1,0 +1,24 @@
+[project]
+name = "evalminer"
+version = "0.1.0"
+description = "Mine eval sets for a workflow from the history of people doing that workflow."
+requires-python = ">=3.11"
+dependencies = ["pydantic>=2.7", "pyyaml>=6"]
+
+[project.scripts]
+evalminer = "evalminer.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/evalminer"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["live: needs gh auth and network", "consumer: needs the consumer checkout"]
+addopts = "-m 'not live and not consumer'"
